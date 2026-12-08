@@ -849,7 +849,7 @@ function reveal(root = document) {
 async function load() {
   // the page already started these two requests in <head> (in parallel with this script), reuse them once
   const early = window.__early; window.__early = null;
-  const rq = early ? early.state : fetch(API+"/api/state", { cache: "no-store" });
+  const rq = early ? early.state : fetch("state.json", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r; }).catch(() => fetch(API + "/api/state", { cache: "no-store" }));
   const mq = early ? early.cut : fetch("cut/manifest.json");
   const r = await rq;
   if (!r.ok) throw new Error("state " + r.status);
