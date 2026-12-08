@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<script>document.documentElement.setAttribute("data-theme","day")</script>
+<meta name="description" content="عطر ماندگار؛ خرید عطر اورجینال از ۱۵ میل (گرم)، با قیمت روز و ارسال به سراسر کشور تا ۶ روز کاری">
+<link rel="canonical" href="https://atr.atremandegar.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:title" content="عطر ماندگار · خرید عطر از ۱۵ میل">
+<meta property="og:description" content="عطرهای زمستانی، قیمت هر میل مشخص، ارسال به سراسر کشور">
+<meta property="og:url" content="https://atr.atremandegar.workers.dev/">
+<title>عطر ماندگار · خرید عطر از ۱۵ میل</title>
+<script>window.addEventListener("error",function(e){var d=document.getElementById("dbg")||document.body.appendChild(Object.assign(document.createElement("pre"),{id:"dbg"}));d.style.cssText="position:fixed;z-index:99999;bottom:0;left:0;right:0;max-height:40vh;overflow:auto;margin:0;padding:8px;background:#400;color:#fff;font:11px monospace;direction:ltr;white-space:pre-wrap";d.textContent+=(e.message||"error")+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+"\n"});</script>
+<script>var API="https://atr.atremandegar.workers.dev";</script>
+<script>window.__early={state:fetch(API+"/api/state",{cache:"no-store"}),cut:fetch("cut/manifest.json")};window.__early.state.catch(function(){});window.__early.cut.catch(function(){})</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="shop">
+
+<!-- living background: WebGL aurora (CSS fallback), mountains, snow -->
+<div class="sky" aria-hidden="true">
+  <canvas id="sky"></canvas>
+  <div class="aurora-css"><i></i><i></i><i></i></div>
+  <svg class="mountains" viewBox="0 0 1440 300" preserveAspectRatio="none" focusable="false">
+    <path class="far" d="M0 210L120 130L210 178L330 92L430 170L540 110L650 186L770 80L880 170L980 120L1090 190L1200 96L1310 170L1440 118V300H0Z"/>
+    <path class="snow" d="M330 92L304 118L318 114L330 122L346 112L358 120Z M770 80L742 110L758 104L770 116L786 102L800 112Z M1200 96L1170 126L1188 120L1200 132L1214 118L1230 128Z"/>
+    <path class="mid" d="M0 240L150 170L260 224L400 150L520 228L660 166L790 236L930 158L1060 232L1200 168L1330 226L1440 186V300H0Z"/>
+    <path class="near" d="M0 272L180 228L300 262L470 214L620 270L800 224L960 268L1130 230L1290 266L1440 240V300H0Z"/>
+  </svg>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+
+<header class="topbar">
+  <div class="wrap top-in">
+    <a class="brand" href="#top" aria-label="صفحه اصلی">
+      <span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M9.5 3h5v3h-5z"/><path d="M8 6h8v2.2c2 1 3 2.8 3 5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5.8c0-2.2 1-4 3-5z"/><path d="M12 12.2l1.2 1.8-1.2 2.2-1.2-2.2z"/></svg></span>
+      <h1 id="shopName">فروشگاه عطر</h1>
+    </a>
+
+    <div class="search" role="search">
+      <div class="search-box">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        <label class="sr" for="q">جستجوی عطر، برند یا نت</label>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="جستجو: نام عطر، نت (عود، وانیل، گل سرخ…)"
+               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+      </div>
+      <ul id="sugg" class="sugg" role="listbox" aria-label="پیشنهادها" hidden></ul>
+    </div>
+
+    <button type="button" id="cartBtn" class="cartbtn" aria-label="سبد خرید">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span>سبد خرید</span>
+      <span class="cnt" hidden>۰</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- hero carousel -->
+  <section class="wrap" aria-label="پیشنهادهای ویژه">
+    <div class="hero" id="hero" aria-roledescription="carousel">
+      <div id="slides" class="slides-wrap"></div>
+      <button type="button" class="hnav" id="hNext" aria-label="اسلاید بعدی">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button type="button" class="hnav" id="hPrev" aria-label="اسلاید قبلی">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <section class="wrap cats" aria-label="دسته‌بندی سریع"><div class="catrow"><button type="button" class="cat-b" data-cat="g:men"><span class="cat-i"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M16 12c2-6 14-6 16 0"/><path d="M8 42c0-10 7-15 16-15s16 5 16 15"/></svg></span><span class="cat-l">مردانه</span></button><button type="button" class="cat-b" data-cat="g:women"><span class="cat-i"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="15" r="8"/><path d="M16 15c0-9 16-9 16 0v14M16 15v14"/><path d="M8 42c0-10 7-14 16-14s16 4 16 14"/></svg></span><span class="cat-l">زنانه</span></button><button type="button" class="cat-b" data-cat="g:unisex"><span class="cat-i"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17" cy="16" r="6"/><circle cx="32" cy="16" r="6"/><path d="M5 40c0-8 5-12 12-12s12 4 12 12M25 30c2-1 4-2 7-2 7 0 11 4 11 12"/></svg></span><span class="cat-l">یونیسکس</span></button><button type="button" class="cat-b" data-cat="t:گرم"><span class="cat-i"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="8"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></svg></span><span class="cat-l">گرم</span></button><button type="button" class="cat-b" data-cat="t:معتدل"><span class="cat-i"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 38C10 20 22 10 40 9c0 18-10 30-26 30"/><path d="M10 38C18 28 26 21 34 16"/></svg></span><span class="cat-l">معتدل</span></button><button type="button" class="cat-b" data-cat="t:سرد"><span class="cat-i"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 6v36M8 15l32 18M8 33l32-18"/><path d="M19 9l5 4 5-4M19 39l5-4 5 4"/></svg></span><span class="cat-l">سرد</span></button></div></section>
+  <div id="ing" hidden></div>
+
+  <div class="wrap">
+    <p class="closed-banner" id="closedBanner" hidden>ثبت سفارش موقتاً غیرفعال است؛ لطفاً بعداً سر بزنید.</p>
+  </div>
+
+  <!-- horizontal product carousels -->
+  <div class="wrap" id="rails">
+    <section class="rail-sec" aria-hidden="true">
+      <div class="sec-head"><h2>&nbsp;</h2></div>
+      <div class="skel-wrap"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+    </section>
+  </div>
+
+  <!-- full catalog with filters -->
+  <section class="wrap catalog" id="catalog" aria-labelledby="catTitle">
+    <div class="cat-head">
+      <div>
+        <h2 id="catTitle">همه عطرها</h2>
+        <p class="mut" id="count" aria-live="polite">در حال بارگذاری…</p>
+      </div>
+      <div class="tabs" role="group" aria-label="مرتب‌سازی">
+        <button type="button" data-sort="" aria-pressed="true">پیشنهادی</button>
+        <button type="button" data-sort="new" aria-pressed="false">جدیدترین</button>
+        <button type="button" data-sort="pop" aria-pressed="false">محبوب‌ترین</button>
+        <button type="button" data-sort="cheap" aria-pressed="false">ارزان‌ترین</button>
+        <button type="button" data-sort="exp" aria-pressed="false">گران‌ترین</button>
+      </div>
+      <button type="button" class="btn ghost" id="filterBtn" aria-controls="side" aria-expanded="false">فیلترها</button>
+    </div>
+
+    <div class="cat-body">
+      <aside class="side" id="side" aria-label="فیلترها">
+        <div class="side-head">
+          <h3>فیلترها</h3>
+          <button type="button" class="icon-btn" id="sideClose" aria-label="بستن فیلترها">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <h4 class="side-h">جنسیت</h4>
+        <div class="seg-g" role="group" aria-label="جنسیت">
+          <button type="button" data-g="" aria-pressed="true">همه</button>
+          <button type="button" data-g="men" aria-pressed="false">مردانه</button>
+          <button type="button" data-g="women" aria-pressed="false">زنانه</button>
+          <button type="button" data-g="unisex" aria-pressed="false">یونیسکس</button>
+        </div>
+
+        <h4 class="side-h">طبع عطر</h4>
+        <div class="seg-g" role="group" aria-label="طبع">
+          <button type="button" data-t="" aria-pressed="true">همه</button>
+          <button type="button" data-t="گرم" aria-pressed="false">گرم</button>
+          <button type="button" data-t="معتدل" aria-pressed="false">معتدل</button>
+          <button type="button" data-t="سرد" aria-pressed="false">سرد</button>
+        </div>
+
+        <h4 class="side-h">قیمت هر میل (گرم)</h4>
+        <div class="prange">
+          <input id="pLo" type="range" min="0" max="0" step="500" value="0" aria-label="حداقل قیمت هر میل">
+          <input id="pHi" type="range" min="0" max="0" step="500" value="0" aria-label="حداکثر قیمت هر میل">
+        </div>
+        <div class="prange-out"><span id="pLoOut"></span><span id="pHiOut"></span></div>
+
+        <h4 class="side-h">نت‌ها</h4>
+        <div id="noteList" class="notelist"></div>
+
+        <h4 class="side-h">موجودی</h4>
+        <label class="switch">
+          <input type="checkbox" id="stockOnly">
+          <span class="track" aria-hidden="true"></span>
+          <span>فقط موجودی‌ها</span>
+        </label>
+
+        <button type="button" class="btn ghost" id="clearBtn" hidden>پاک کردن فیلترها</button>
+        <button type="button" class="btn" id="sideApply">نمایش عطرها</button>
+      </aside>
+
+      <div class="catalog-main">
+        <div class="brand-row" id="brandRow" role="group" aria-label="فیلتر برند" hidden></div>
+        <div id="grid" class="grid" aria-live="polite">
+          <div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- product detail page (filled by app.js for #/p/<id>) -->
+  <section id="detail" class="wrap dt" aria-label="جزئیات عطر" hidden></section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-in">
+      <div>
+        <h2 class="foot-title" id="footShop">فروشگاه عطر</h2>
+        <p>عطرهای منتخب برای زمستان، الهام‌گرفته از عود، عنبر، گل و چوب.</p>
+      </div>
+      <div>
+        <p class="k">تماس با ما</p>
+        <p id="footContact"></p>
+        <div class="ct-links" data-contact hidden>
+          <a class="ct-link" data-wa target="_blank" rel="noopener">واتساپ</a>
+          <a class="ct-link" data-tel>تماس تلفنی</a>
+        </div>
+      </div>
+    </div>
+    <p class="copy-line">همه حقوق محفوظ است</p>
+  </div>
+</footer>
+
+<!-- mobile bottom navigation -->
+<nav class="bnav" aria-label="ناوبری موبایل">
+  <a class="bn-b" href="#top">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z"/></svg>
+    <span>خانه</span>
+  </a>
+  <button type="button" class="bn-b" id="bnSearch">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+    <span>جستجو</span>
+  </button>
+  <button type="button" class="bn-b" id="bnCart">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+    <span>سبد</span>
+    <span class="cnt" hidden>۰</span>
+  </button>
+</nav>
+
+<div id="overlay" class="overlay"></div>
+<div id="fOverlay" class="overlay"></div>
+
+<!-- cart drawer -->
+<aside id="cart" class="drawer" aria-label="سبد خرید" aria-hidden="true" tabindex="-1">
+  <div class="drawer-head">
+    <h2>سبد خرید</h2>
+    <button type="button" class="icon-btn" id="closeCart" aria-label="بستن سبد">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div id="lines" class="lines"></div>
+  <div class="total-row"><span>جمع کل</span><b><span id="total">۰</span> تومان</b></div>
+
+  <form id="f" class="form" novalidate>
+    <label class="field">
+      <span class="fl">نام و نام خانوادگی</span>
+      <input name="name" autocomplete="name">
+      <small class="fe" aria-live="polite"></small>
+    </label>
+    <label class="field">
+      <span class="fl">شماره موبایل</span>
+      <input name="phone" inputmode="tel" autocomplete="tel" placeholder="09123456789" maxlength="16">
+      <small class="fe" aria-live="polite"></small>
+    </label>
+    <label class="field">
+      <span class="fl">آدرس کامل</span>
+      <textarea name="address" rows="3"></textarea>
+      <small class="fe" aria-live="polite"></small>
+    </label>
+    <button id="send" class="btn block" type="submit">ثبت سفارش</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <p class="ship-note" id="shipNote">🚚 ارسال به سراسر کشور تا ۶ روز کاری</p>
+  <p class="closed-msg" id="cartClosed" hidden>ثبت سفارش موقتاً غیرفعال است؛ لطفاً بعداً سر بزنید.</p>
+
+  <div id="done" class="success" hidden tabindex="-1">
+    <div class="burst" aria-hidden="true">
+      <svg class="big" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M24 3v42M6.2 13.5l35.6 21M6.2 34.5l35.6-21"/><path d="M18.5 7.5L24 12l5.5-4.5M18.5 40.5L24 36l5.5 4.5M7.5 19.5l5 1.5 1.5-5M40.5 28.5l-5-1.5-1.5 5"/></svg>
+      <i style="--x:8%;--d:.1s"></i><i style="--x:26%;--d:.6s"></i><i style="--x:44%;--d:.3s"></i><i style="--x:62%;--d:.8s"></i><i style="--x:80%;--d:.45s"></i>
+    </div>
+    <span class="check" aria-hidden="true">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+    </span>
+    <h3>سفارش شما ثبت شد</h3>
+    <p>کد پیگیری شما</p>
+    <div class="code" id="doneCode" dir="ltr"></div>
+    <div class="ct-done" data-contact hidden>
+      <p>اگر سوالی داشتی با ما در ارتباط باش</p>
+      <div class="ct-links">
+        <a class="ct-link" data-wa target="_blank" rel="noopener">واتساپ</a>
+        <a class="ct-link" data-tel>تماس تلفنی</a>
+      </div>
+    </div>
+    <p>ارسال تا ۶ روز کاری</p>
+    <button type="button" id="again" class="btn ghost" style="margin-top:14px">بازگشت به فروشگاه</button>
+  </div>
+</aside>
+
+<!-- scent sheet: fragrance pyramid + ml chips (bottom sheet on phones, centred on desktop) -->
+<div id="scentModal" class="scent-modal" aria-hidden="true">
+  <div class="sc-back" data-sc-close></div>
+  <section class="sc-sheet" role="dialog" aria-modal="true" aria-labelledby="scTitle" tabindex="-1">
+    <div class="sc-grab" aria-hidden="true"></div>
+    <div class="sc-head">
+      <div class="sc-titles">
+        <p class="sc-meta" id="scMeta"></p>
+        <h2 id="scTitle"></h2>
+      </div>
+      <button type="button" class="icon-btn" data-sc-close aria-label="بستن">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="sc-body" id="scBody"></div>
+  </section>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- contact: floating button + sheet with WhatsApp and phone -->
+<button type="button" class="ct-fab" id="ctOpen" aria-haspopup="dialog" aria-controls="ctModal" aria-expanded="false" hidden>
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.9-8 6.6 0 2 1 3.8 2.7 5L6 20.5l4.3-2c.6.1 1.2.2 1.7.2 4.4 0 8-2.9 8-6.6s-3.6-6.6-8-6.6z"/><path d="M8.8 11h.01M12 11h.01M15.2 11h.01"/></svg>
+  <span>گفتگو با ما</span>
+</button>
+
+<div id="ctModal" class="fb-modal" hidden>
+  <div class="fb-back" data-ct-close aria-hidden="true"></div>
+  <section class="fb-card ct-card" role="dialog" aria-modal="true" aria-labelledby="ctTitle" tabindex="-1">
+    <div class="drawer-head">
+      <h2 id="ctTitle">گفتگو با ما</h2>
+      <button type="button" class="icon-btn" data-ct-close aria-label="بستن">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <a class="ct-big ct-wa" data-wa target="_blank" rel="noopener">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.9-8 6.6 0 2 1 3.8 2.7 5L6 20.5l4.3-2c.6.1 1.2.2 1.7.2 4.4 0 8-2.9 8-6.6s-3.6-6.6-8-6.6z"/><path d="M8.8 11h.01M12 11h.01M15.2 11h.01"/></svg>
+      <span>واتساپ</span>
+    </a>
+    <a class="ct-big ct-tel" data-tel>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7 2 2 0 0 1 6.6 3.5z"/></svg>
+      <span>تماس تلفنی</span>
+    </a>
+    <p class="ct-num" id="ctNum"><span>شماره:</span> <b id="ctPhone" dir="ltr"></b></p>
+    <p class="ct-hours">پاسخگویی در ساعات کاری</p>
+  </section>
+</div>
+
+<!-- feedback: floating button + small dialog -->
+<button type="button" class="fb-fab" id="fbOpen" aria-haspopup="dialog" aria-controls="fbModal" aria-expanded="false">
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10.5H9.5L5 20v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+  <span>نظر شما</span>
+</button>
+
+<div id="fbModal" class="fb-modal" hidden>
+  <div class="fb-back" data-fb-close aria-hidden="true"></div>
+  <form id="fbForm" class="fb-card" role="dialog" aria-modal="true" aria-labelledby="fbTitle" novalidate>
+    <div class="drawer-head">
+      <h2 id="fbTitle">نظر شما</h2>
+      <button type="button" class="icon-btn" data-fb-close aria-label="بستن">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <label class="field">
+      <span class="fl">نام (اختیاری)</span>
+      <input name="name" maxlength="60" autocomplete="name">
+    </label>
+    <label class="field">
+      <span class="fl">نظر یا پیشنهادتان درباره سایت</span>
+      <textarea name="text" rows="4" maxlength="1000" required></textarea>
+      <small class="fe" aria-live="polite"></small>
+    </label>
+    <p class="err" id="fbErr" role="alert"></p>
+    <button id="fbSend" class="btn block" type="submit">ارسال</button>
+  </form>
+  <div id="fbThanks" class="fb-thanks" role="status" tabindex="-1" hidden>ممنون از نظرت ✨</div>
+</div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
