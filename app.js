@@ -1203,8 +1203,12 @@ function applyContact(c) {
   $$("[data-contact]").forEach(box => { box.hidden = !(waUrl || telUrl); });
   $("#ctPhone").textContent = tel ? faDigits(String(c.phone || "").trim()) : "";
   $("#ctNum").hidden = !tel;
-  $("#ctOpen").hidden = !wa;
-  if (!wa) closeContact();
+  const c2 = c.contact2 || null, p2 = c2 ? String(c2.phone || "").replace(/[^\d+]/g, "") : "", w2 = c2 ? String(c2.whatsapp || "").replace(/\D/g, "") : "";
+  const more = $("#ctMore"), f2 = $("#footContact2");
+  if (more) { more.hidden = !p2; more.innerHTML = p2 ? `<p class="ct-more-t">${esc(c2.name || "")}</p><div class="ct-links">${w2 ? `<a class="ct-link" href="https://wa.me/${w2}?text=${encodeURIComponent(WA_TEXT)}" target="_blank" rel="noopener">واتساپ</a>` : ""}<a class="ct-link" href="tel:${p2}">تماس تلفنی</a></div><p class="ct-num"><b dir="ltr">${faDigits(c2.phone)}</b></p>` : ""; }
+  if (f2) { f2.hidden = !p2; f2.innerHTML = p2 ? `${esc(c2.name || "")}: <a href="tel:${p2}" dir="ltr">${faDigits(c2.phone)}</a>` : ""; }
+  $("#ctOpen").hidden = !(wa || p2);
+  if (!wa && !p2) closeContact();
 }
 let ctLast = null;
 function openContact() {
