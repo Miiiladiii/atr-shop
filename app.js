@@ -868,6 +868,7 @@ async function load() {
   $("#shopName").textContent = c.shopName;
   $("#footShop").textContent = c.shopName;
   $("#footContact").textContent = c.contact || "";
+  CFG_C = c;
   applyContact(c);
   HOME_TITLE = c.shopName + " · عطرهای زمستانی";
   document.title = HOME_TITLE;
@@ -1142,7 +1143,15 @@ function wire() {
       renderCart();
       load().catch(() => {});
     } catch (_) {
-      err.textContent = "ارتباط با سرور برقرار نشد. دوباره تلاش کنید.";
+      err.textContent = "ارتباط با سرور برقرار نشد. دوباره تلاش کنید، یا سفارش را از راه واتساپ بفرستید: ";
+      const wa = String(((CFG_C || {}).whatsapp) || "").replace(/\D/g, "");
+      if (wa) {
+        const lines = items.map(it => `${(byId[it.id] || {}).name || it.id} — ${it.ml} میل`).join("\n");
+        const msg = `سلام، سفارش من:\n${lines}\nنام: ${d.name}\nموبایل: ${d.phone}\nآدرس: ${d.address}`;
+        const a = document.createElement("a");
+        a.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = "ارسال سفارش در واتساپ";
+        err.appendChild(a);
+      }
     } finally {
       btn.disabled = false; btn.textContent = "ثبت سفارش";
       syncForm();
@@ -1191,6 +1200,7 @@ function wire() {
 }
 
 /* ---------- contact: WhatsApp + phone (config.whatsapp / config.phone) ---------- */
+let CFG_C = null;
 const WA_TEXT = "سلام، درباره سفارش عطر سوال داشتم";
 const faDigits = s => String(s || "").replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 function applyContact(c) {

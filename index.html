@@ -17,6 +17,7 @@
 <script>var API="https://atr.atremandegar.workers.dev";</script>
 <script>window.__early={state:fetch("state.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return fetch(API+"/api/state",{cache:"no-store"})}),cut:fetch("cut/manifest.json")};window.__early.state.catch(function(){});window.__early.cut.catch(function(){})</script>
 <link rel="stylesheet" href="style.css">
+<script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 </head>
 <body class="shop">
 
