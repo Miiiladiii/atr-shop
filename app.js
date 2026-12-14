@@ -163,9 +163,11 @@ const hashOf = p => "#/p/" + esc(encodeURIComponent(String(p.id)));
 const lonScore = p => { const m = String(p.longevity || "").match(/[۰-۹0-9]+(?:٫[۰-۹0-9]+)?/); return m ? parseFloat(m[0].replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace("٫", ".")) : 0; };
 let MEDIAN_PPM = 0;
 function badge(p) {
-  const sc = lonScore(p);
-  if (sc < 8.5) return "";
-  return Number(p.pricePerMl) && Number(p.pricePerMl) <= MEDIAN_PPM
+  if (p.badge === "none") return "";
+  if (p.badge === "econ") return '<span class="bdg bdg-econ">پیشنهاد اقتصادی</span>';
+  const sc = lonScore(p), forced = p.badge === "pick" || p.badge === "lasting";
+  if (sc < 8.5 && !forced) return "";
+  return p.badge === "pick" || (p.badge !== "lasting" && Number(p.pricePerMl) && Number(p.pricePerMl) <= MEDIAN_PPM)
     ? '<span class="bdg bdg-pick" title="ماندگاری بالا و قیمت مناسب؛ برای انبار کردن عالی">پیشنهاد ما · ماندگار و به‌صرفه</span>'
     : '<span class="bdg" title="ماندگاری بالا">ماندگاری بالا</span>';
 }
@@ -184,7 +186,7 @@ function card(p, i = 0) {
    ${line ? `<p class="scent-line">${esc(line)}</p>` : ""}
    ${lon ? `<p class="lon-line" title="ماندگاری">${CLOCK}<span>${esc(lon)}</span></p>` : ""}
    ${badge(p) ? `<p class="bdg-row">${badge(p)}</p>` : ""}
-   <div class="pr-row"><div class="price">${fa(p.pricePerMl)} <small>تومان هر میل (گرم)</small></div>
+   <div class="pr-row"><div class="price">${p.discount > 0 && p.fullPrice > p.pricePerMl ? `<s class="old">${fa(p.fullPrice)}</s> <span class="off">٪${fa(p.discount)} تخفیف</span><br>` : ""}${fa(p.pricePerMl)} <small>تومان هر میل (گرم)</small></div>
     <div class="pr-acts">${sc ? `<button type="button" class="scent-btn" data-scent="${esc(id)}">رایحه‌ها</button>` : ""}<a class="detail-link" href="${href}">مشاهده جزئیات</a></div></div>
    ${buyBlock(p)}
   </div>
@@ -279,7 +281,7 @@ function filtered() {
     (FILTER.pmin == null || p.pricePerMl >= FILTER.pmin) &&
     (FILTER.pmax == null || p.pricePerMl <= FILTER.pmax) &&
     (!FILTER.stock || inStock(p)) &&
-    (!FILTER.lasting || lonScore(p) >= 8.5) &&
+    (!FILTER.lasting || p.badge === "pick" || p.badge === "lasting" || (!p.badge && lonScore(p) >= 8.5)) &&
     (!FILTER.t || (p.scent + " " + p.season).includes("طبع " + FILTER.t)) &&
     (!FILTER.notes.size || [...FILTER.notes].some(label => hasNote(p, label))) &&
     q.every(w => norm([p.name, p.brand, p.notes, GN[gender(p)], p.scent, p.season, p.top, p.mid, p.base].join(" ")).includes(w)));

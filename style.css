@@ -1321,3 +1321,6 @@ html[data-theme="day"] #q::placeholder{color:#7a8a82}
 .bdg-row{margin:6px 0 0}
 .bdg{display:inline-block;font-size:11.5px;line-height:1;padding:5px 9px;border-radius:999px;background:#eef6f2;color:#0b5a44;border:1px solid rgba(11,122,92,.25)}
 .bdg-pick{background:linear-gradient(145deg,#12a57c,#075c45);color:#fff;border-color:transparent}
+.bdg-econ{background:#fff4d6;color:#7a5200;border-color:rgba(196,140,20,.4)}
+.price .old{color:#c62828;text-decoration:line-through;font-size:.85em;opacity:.9}
+.price .off{display:inline-block;background:#d32f2f;color:#fff;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;margin-inline-start:4px}
