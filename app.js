@@ -279,6 +279,7 @@ function filtered() {
     (FILTER.pmin == null || p.pricePerMl >= FILTER.pmin) &&
     (FILTER.pmax == null || p.pricePerMl <= FILTER.pmax) &&
     (!FILTER.stock || inStock(p)) &&
+    (!FILTER.lasting || lonScore(p) >= 8.5) &&
     (!FILTER.t || (p.scent + " " + p.season).includes("طبع " + FILTER.t)) &&
     (!FILTER.notes.size || [...FILTER.notes].some(label => hasNote(p, label))) &&
     q.every(w => norm([p.name, p.brand, p.notes, GN[gender(p)], p.scent, p.season, p.top, p.mid, p.base].join(" ")).includes(w)));
@@ -307,16 +308,17 @@ function syncFilterUI() {
   $$("input[data-ck]").forEach(i => { i.checked = FILTER.notes.has(i.dataset.ck); });
   $$("[data-sort]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sort === FILTER.sort)));
   $("#stockOnly").checked = FILTER.stock;
+  $("#lastingOnly").checked = !!FILTER.lasting;
   $("#pLo").value = FILTER.pmin ?? PB.lo;
   $("#pHi").value = FILTER.pmax ?? PB.hi;
   $("#pLoOut").textContent = `${fa(+$("#pLo").value)} تومان`;
   $("#pHiOut").textContent = `${fa(+$("#pHi").value)} تومان`;
-  const active = FILTER.g || FILTER.brand || FILTER.notes.size || FILTER.pmin != null || FILTER.pmax != null || FILTER.stock || FILTER.q || FILTER.t;
+  const active = FILTER.g || FILTER.brand || FILTER.notes.size || FILTER.pmin != null || FILTER.pmax != null || FILTER.stock || FILTER.lasting || FILTER.q || FILTER.t;
   $("#clearBtn").hidden = !active;
 }
 function applyFilters() { renderGrid(); syncFilterUI(); }
 function clearFilters() {
-  FILTER.g = ""; FILTER.brand = ""; FILTER.notes.clear(); FILTER.pmin = FILTER.pmax = null; FILTER.stock = false; FILTER.q = ""; FILTER.sort = ""; FILTER.t = "";
+  FILTER.g = ""; FILTER.brand = ""; FILTER.notes.clear(); FILTER.pmin = FILTER.pmax = null; FILTER.stock = false; FILTER.lasting = false; FILTER.q = ""; FILTER.sort = ""; FILTER.t = "";
   $("#q").value = ""; closeSugg(); applyFilters();
 }
 function buildSidebar() {
@@ -1078,6 +1080,7 @@ function wire() {
       applyFilters();
     }
     if (t.id === "stockOnly") { FILTER.stock = t.checked; applyFilters(); }
+    if (t.id === "lastingOnly") { FILTER.lasting = t.checked; applyFilters(); }
   });
   $("#pLo").addEventListener("input", onPrice);
   $("#pHi").addEventListener("input", onPrice);
