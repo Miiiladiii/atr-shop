@@ -154,12 +154,21 @@ function buyBlock(p) {
   if (ok && open) {
     const { m0, html } = mlHtml(p);
     return `${html}
-     <div class="buy"><div class="sum">جمع <b class="live">${fa(m0 * p.pricePerMl)}</b> تومان</div><button type="button" class="btn add" data-add="${esc(id)}">${cart[id] != null ? "در سبد" : "افزودن به سبد"}</button></div>`;
+     <div class="buy"><div class="sum">جمع <b class="live">${fa(m0 * p.pricePerMl)}</b> تومان</div><button type="button" class="btn add" data-add="${esc(id)}">${cart[id] != null ? "در سبد (ثبت سفارش)" : "خرید"}</button></div>`;
   }
   if (ok) return `<div class="buy"><button type="button" class="btn add" disabled>ثبت سفارش غیرفعال است</button></div>`;
   return "";
 }
 const hashOf = p => "#/p/" + esc(encodeURIComponent(String(p.id)));
+const lonScore = p => { const m = String(p.longevity || "").match(/[۰-۹0-9]+(?:٫[۰-۹0-9]+)?/); return m ? parseFloat(m[0].replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace("٫", ".")) : 0; };
+let MEDIAN_PPM = 0;
+function badge(p) {
+  const sc = lonScore(p);
+  if (sc < 8.5) return "";
+  return Number(p.pricePerMl) && Number(p.pricePerMl) <= MEDIAN_PPM
+    ? '<span class="bdg bdg-pick" title="ماندگاری بالا و قیمت مناسب؛ برای انبار کردن عالی">پیشنهاد ما · ماندگار و به‌صرفه</span>'
+    : '<span class="bdg" title="ماندگاری بالا">ماندگاری بالا</span>';
+}
 function card(p, i = 0) {
   const id = String(p.id), ok = inStock(p), g = gender(p), sc = hasScent(p), line = String(p.scent || "").trim();
   const lon = String(p.longevity || "").trim(), href = hashOf(p);
@@ -174,6 +183,7 @@ function card(p, i = 0) {
    <h3><a class="name-btn" href="${href}">${esc(p.name)}</a></h3>
    ${line ? `<p class="scent-line">${esc(line)}</p>` : ""}
    ${lon ? `<p class="lon-line" title="ماندگاری">${CLOCK}<span>${esc(lon)}</span></p>` : ""}
+   ${badge(p) ? `<p class="bdg-row">${badge(p)}</p>` : ""}
    <div class="pr-row"><div class="price">${fa(p.pricePerMl)} <small>تومان هر میل (گرم)</small></div>
     <div class="pr-acts">${sc ? `<button type="button" class="scent-btn" data-scent="${esc(id)}">رایحه‌ها</button>` : ""}<a class="detail-link" href="${href}">مشاهده جزئیات</a></div></div>
    ${buyBlock(p)}
@@ -358,7 +368,7 @@ function syncCards() {
     const id = cd.dataset.pid, inC = cart[id] != null;
     cd.classList.toggle("in", inC);
     const b = $("[data-add]", cd);
-    if (b) b.textContent = inC ? "در سبد" : "افزودن به سبد";
+    if (b) b.textContent = inC ? "در سبد (ثبت سفارش)" : "خرید";
   });
 }
 function bump() {
@@ -373,8 +383,8 @@ function toast(msg) {
 function addToCart(id) {
   const p = byId[id];
   if (!p || !inStock(p) || !S.round.open) return;
-  cart[id] = pickFor(id); save(); renderCart(); bump();
-  toast(`«${p.name}» به سبد اضافه شد`);
+  if (cart[id] == null) { cart[id] = pickFor(id); save(); renderCart(); bump(); }
+  openCart(true);   // one tap: straight to the 3-field order form
 }
 function stepCart(id, dir) {
   const c = S.config;
@@ -854,6 +864,7 @@ async function load() {
   const r = await rq;
   if (!r.ok) throw new Error("state " + r.status);
   S = await r.json();
+  { const v = (S.products || []).map(x => Number(x.pricePerMl)).filter(Boolean).sort((a, b) => a - b); MEDIAN_PPM = v.length ? v[Math.floor(v.length / 2)] : 0; }
   try { CUT = new Set(await (await mq).json()); } catch (_) {}
   byId = Object.fromEntries(S.products.map(p => [String(p.id), p]));
   const c = S.config;
@@ -986,7 +997,7 @@ function orderBar(p) {
   return `<div class="dt-order" data-pid="${esc(id)}">
     <div class="dt-top"><span>هر میل (گرم) <b>${fa(p.pricePerMl)}</b> تومان</span><span>جمع <b class="live">${fa(m0 * p.pricePerMl)}</b> تومان</span></div>
     ${html}
-    <button type="button" class="btn add dt-add" data-add="${esc(id)}">${cart[id] != null ? "در سبد" : "افزودن به سبد"}</button>
+    <button type="button" class="btn add dt-add" data-add="${esc(id)}">${cart[id] != null ? "در سبد (ثبت سفارش)" : "خرید"}</button>
   </div>`;
 }
 function detailHtml(p) {
