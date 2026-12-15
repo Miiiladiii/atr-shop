@@ -534,7 +534,15 @@ const SLIDE_DEFS = [
     pick: pool => pool.filter(p => /عود|عنبر|امبر/.test(textOf(p))).sort(byRate).slice(0, 2) }
 ];
 let SLIDES = [];
+const PHOTO_SLIDES = [
+  { img: "img/hero/h1.webp", title: "عطرهای اورجینال", sub: "از ۱۵ میل؛ با قیمت روز و ارسال به سراسر ایران", btns: [{ label: "دیدن عطرها" }] },
+  { img: "img/hero/h2.webp", title: "رایحه‌ای که می‌ماند", sub: "عطرهای با ماندگاری بالا، انتخاب‌شده برای شما", btns: [{ label: "فقط ماندگارها", lasting: true }] },
+  { img: "img/hero/h3.webp", title: "عطر زنانه", sub: "گل، وانیل و رایحه‌های لوکس", btns: [{ label: "زنانه", g: "women" }] },
+  { img: "img/hero/h4.webp", title: "عطر مردانه", sub: "عود، چوب و عنبر؛ جذاب و ماندگار", btns: [{ label: "مردانه", g: "men" }] }
+];
 function computeSlides() {
+  SLIDES = PHOTO_SLIDES.map(d => ({ ...d, scene: () => `<div class="hp" style="background-image:url(${d.img})"></div>` }));
+  return;
   const pool = heroPool(), used = new Set();
   SLIDES = SLIDE_DEFS.map(d => {
     const l = d.pick([...pool]).filter(p => !used.has(p.id));
@@ -550,7 +558,7 @@ function buildHero() {
   computeSlides();
   $("#slides").innerHTML = SLIDES.map((s, i) => `<article class="slide" data-i="${i}" role="group" aria-roledescription="اسلاید" aria-label="${i + 1} از ${SLIDES.length}" aria-hidden="${i !== 0}">
     <div class="scene" aria-hidden="true">${s.scene()}</div>
-    <div class="copy"><h2>${s.title}</h2><div class="hv-btns">${s.btns.map((b, k) => `<button type="button" class="hv-btn" data-hcta="${i}" data-hb="${k}">${b.label}</button>`).join("")}</div></div></article>`).join("");
+    <div class="copy"><h2>${s.title}</h2>${s.sub ? `<p class="hp-sub">${s.sub}</p>` : ""}<div class="hv-btns">${s.btns.map((b, k) => `<button type="button" class="hv-btn" data-hcta="${i}" data-hb="${k}">${b.label}</button>`).join("")}</div></div></article>`).join("");
   $("#dots").innerHTML = SLIDES.map((s, i) => `<button type="button" class="dot" data-dot="${i}" aria-label="اسلاید ${i + 1}"><i></i></button>`).join("");
   goSlide(0);
 }
@@ -570,7 +578,7 @@ function heroCta(i, k = 0) {
   const b = (SLIDES[i].btns || [])[k] || {};
   FILTER.g = b.g || ""; FILTER.t = ""; FILTER.brand = "";
   FILTER.notes = new Set(b.notes || []);
-  FILTER.q = b.q || ""; $("#q").value = FILTER.q;
+  FILTER.q = b.q || ""; $("#q").value = FILTER.q; FILTER.lasting = !!b.lasting; { const lo = document.getElementById("lastingOnly"); if (lo) lo.checked = !!b.lasting; }
   applyFilters(); goCatalog();
 }
 

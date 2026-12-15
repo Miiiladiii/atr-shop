@@ -1343,3 +1343,15 @@ html .hero .hv-btn{color:#4a3409;background:linear-gradient(135deg,#f3dc9c,#d4a9
 html .hero .hnav{background:rgba(255,255,255,.8);color:#5a4113;border-color:rgba(160,120,40,.4)}
 html .hero .dot{background:rgba(90,65,19,.2)}
 html .hero .dot i,html .hero .dot.on i{background:linear-gradient(90deg,#b98a2e,#e8c970)}
+
+/* ---------- photo hero ---------- */
+html .hero .hp{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);transition:transform 9s linear}
+html .hero .slide.on .hp{transform:scale(1)}
+html .hero .slide::after{display:block;background:linear-gradient(to left,rgba(28,18,4,.78) 0%,rgba(40,27,8,.45) 45%,rgba(40,27,8,.05) 80%),linear-gradient(to top,rgba(28,18,4,.45),transparent 40%)}
+html .hero .slide .copy{text-align:right}
+html .hero .slide .copy h2{color:#fff3cf!important;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+html .hero .slide .copy .hp-sub{margin-top:10px;color:#f7ecd2;font-size:clamp(14px,1.6vw,18px);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+html .hero .hv-btns{justify-content:flex-start}
+html .hero .hv-btn{color:#3d2a06}
+html .hero::before{display:none}
+@media (max-width:760px){html .hero .slide::after{background:linear-gradient(to top,rgba(28,18,4,.82),rgba(28,18,4,.25) 70%)}html .hero .slide .copy{text-align:center}html .hero .hv-btns{justify-content:center}}
