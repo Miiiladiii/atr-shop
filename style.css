@@ -1373,3 +1373,6 @@ html .brand .mark .smile{display:block;direction:ltr;unicode-bidi:isolate;font:9
 /* name wordmark: the colon of ":D" lives inside the name */
 html .brand h1 .cl{display:inline-block;padding:0 1px;margin:0 -1px;font-weight:900;font-size:1.05em;line-height:1;transform:translateY(-.06em);
   background:linear-gradient(180deg,#f0c443,#a8700f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* for now: only the plain name, no mark (set display back to grid to bring the :D face back) */
+html .brand .mark{display:none}
