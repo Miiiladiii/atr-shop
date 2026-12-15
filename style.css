@@ -1363,3 +1363,9 @@ html .brand .mark svg{width:52px;height:52px;display:block}
 @media (prefers-reduced-motion:reduce){html .brand .mark{animation:none}}
 html[data-theme] .brand h1,html .brand h1{font-size:26px;font-weight:900;letter-spacing:.3px;background:linear-gradient(180deg,#d9a93a,#8a5a0c);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 rgba(255,240,190,.9))}
 @media (max-width:760px){html .brand h1{font-size:22px}html .brand .mark,html .brand .mark svg{width:44px;height:44px}}
+
+/* ---------- logo v3: ":D" turned into a laughing face, next to the name ---------- */
+html .brand .mark{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 32% 28%,#fff6d0,#e8c25f 55%,#b8862b);box-shadow:0 6px 16px rgba(150,105,25,.4),inset 0 -3px 6px rgba(120,80,10,.25),inset 0 2px 3px rgba(255,255,255,.7);filter:none;animation:lgWob 4.5s ease-in-out infinite}
+html .brand .mark .smile{display:block;direction:ltr;unicode-bidi:isolate;font:900 25px/1 "Arial Rounded MT Bold",Arial,sans-serif;letter-spacing:1px;color:#3d2a08;transform:rotate(90deg) translate(1px,-1px)}
+@media (max-width:760px){html .brand .mark{width:42px;height:42px}html .brand .mark .smile{font-size:22px}}
