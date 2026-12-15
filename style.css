@@ -1369,3 +1369,7 @@ html .brand .mark{width:48px;height:48px;border-radius:50%;display:grid;place-it
   background:radial-gradient(circle at 32% 28%,#fff6d0,#e8c25f 55%,#b8862b);box-shadow:0 6px 16px rgba(150,105,25,.4),inset 0 -3px 6px rgba(120,80,10,.25),inset 0 2px 3px rgba(255,255,255,.7);filter:none;animation:lgWob 4.5s ease-in-out infinite}
 html .brand .mark .smile{display:block;direction:ltr;unicode-bidi:isolate;font:900 25px/1 "Arial Rounded MT Bold",Arial,sans-serif;letter-spacing:1px;color:#3d2a08;transform:rotate(90deg) translate(1px,-1px)}
 @media (max-width:760px){html .brand .mark{width:42px;height:42px}html .brand .mark .smile{font-size:22px}}
+
+/* name wordmark: the colon of ":D" lives inside the name */
+html .brand h1 .cl{display:inline-block;padding:0 1px;margin:0 -1px;font-weight:900;font-size:1.05em;line-height:1;transform:translateY(-.06em);
+  background:linear-gradient(180deg,#f0c443,#a8700f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}

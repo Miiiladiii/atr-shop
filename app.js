@@ -890,7 +890,7 @@ async function load() {
     if (v !== cart[id]) { cart[id] = v; changed = true; }
   }
   if (changed) save();
-  $("#shopName").textContent = c.shopName;
+  { const n = $("#shopName"); if (/مشدی/.test(c.shopName)) n.innerHTML = esc(c.shopName).replace("مشدی", 'مش<span class="cl">:</span>دی'); else n.textContent = c.shopName; }
   $("#footShop").textContent = c.shopName;
   $("#footContact").textContent = c.contact || "";
   CFG_C = c;
