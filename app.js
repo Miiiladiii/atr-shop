@@ -535,13 +535,15 @@ const SLIDE_DEFS = [
 ];
 let SLIDES = [];
 const PHOTO_SLIDES = [
+  { img: "img/hero/yalda.webp", title: "شب یلدا مبارک 🍉", sub: "طولانی‌ترین شب سال، با عطری که تا صبح می‌ماند", btns: [{ label: "هدیه یلدا", g: "women" }, { label: "عطر مردانه", g: "men" }], pos: "center 40%" },
+  { img: "img/hero/men.webp", title: "روز مرد مبارک", sub: "هدیه‌ای ماندگار برای مردان زندگی‌تان", btns: [{ label: "عطرهای مردانه", g: "men" }], pos: "center 35%" },
   { img: "img/hero/h1.webp", title: "عطرهای اورجینال", sub: "از ۱۵ میل؛ با قیمت روز و ارسال به سراسر ایران", btns: [{ label: "دیدن عطرها" }] },
   { img: "img/hero/h2.webp", title: "رایحه‌ای که می‌ماند", sub: "عطرهای با ماندگاری بالا، انتخاب‌شده برای شما", btns: [{ label: "فقط ماندگارها", lasting: true }] },
   { img: "img/hero/h3.webp", title: "عطر زنانه", sub: "گل، وانیل و رایحه‌های لوکس", btns: [{ label: "زنانه", g: "women" }] },
   { img: "img/hero/h4.webp", title: "عطر مردانه", sub: "عود، چوب و عنبر؛ جذاب و ماندگار", btns: [{ label: "مردانه", g: "men" }] }
 ];
 function computeSlides() {
-  SLIDES = PHOTO_SLIDES.map(d => ({ ...d, scene: () => `<div class="hp" style="background-image:url(${d.img})"></div>` }));
+  SLIDES = PHOTO_SLIDES.map(d => ({ ...d, scene: () => `<div class="hp" style="background-image:url(${d.img});background-position:${d.pos || "center"}"></div>` }));
   return;
   const pool = heroPool(), used = new Set();
   SLIDES = SLIDE_DEFS.map(d => {
