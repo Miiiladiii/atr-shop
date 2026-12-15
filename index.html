@@ -16,7 +16,7 @@
 <script>window.addEventListener("error",function(e){var d=document.getElementById("dbg")||document.body.appendChild(Object.assign(document.createElement("pre"),{id:"dbg"}));d.style.cssText="position:fixed;z-index:99999;bottom:0;left:0;right:0;max-height:40vh;overflow:auto;margin:0;padding:8px;background:#400;color:#fff;font:11px monospace;direction:ltr;white-space:pre-wrap";d.textContent+=(e.message||"error")+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+"\n"});</script>
 <script>var API="https://atr.atremandegar.workers.dev";</script>
 <script>window.__early={state:fetch("state.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return fetch(API+"/api/state",{cache:"no-store"})}),cut:fetch("cut/manifest.json")};window.__early.state.catch(function(){});window.__early.cut.catch(function(){})</script>
-<link rel="stylesheet" href="style.css?v=20261216c">
+<link rel="stylesheet" href="style.css?v=20261216d">
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 </head>
 <body class="shop">
@@ -38,7 +38,18 @@
 <header class="topbar">
   <div class="wrap top-in">
     <a class="brand" href="#top" aria-label="صفحه اصلی">
-      <span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M9.5 3h5v3h-5z"/><path d="M8 6h8v2.2c2 1 3 2.8 3 5V19a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5.8c0-2.2 1-4 3-5z"/><path d="M12 12.2l1.2 1.8-1.2 2.2-1.2-2.2z"/></svg></span>
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="52" height="52">
+        <defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".55" stop-color="#e8c25f"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
+        <linearGradient id="lgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a14"/><stop offset="1" stop-color="#3d2a08"/></linearGradient></defs>
+        <rect x="23" y="3" width="18" height="10" rx="3" fill="url(#lgC)"/><rect x="27" y="12" width="10" height="5" fill="#c9994a"/>
+        <path d="M17 24c0-5 4-8 9-8h12c5 0 9 3 9 8v26c0 6-4 10-10 10H27c-6 0-10-4-10-10z" fill="url(#lgB)" stroke="#8a5f12" stroke-width="1.6"/>
+        <path d="M21 26c0-3 2-5 5-5" stroke="#fffbe8" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".85"/>
+        <circle cx="26" cy="35" r="4.2" fill="#fff"/><circle cx="38" cy="35" r="4.2" fill="#fff"/><circle cx="27" cy="35.6" r="2.1" fill="#2b1b05"/><circle cx="39" cy="35.6" r="2.1" fill="#2b1b05"/><circle cx="27.7" cy="34.8" r=".7" fill="#fff"/><circle cx="39.7" cy="34.8" r=".7" fill="#fff"/>
+        <path d="M20.5 30.5q5-3.2 9.5-.8M34 29.7q4.5-2.4 9.5.8" stroke="#3d2a08" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M32 41c-4 0-7.5 1.2-12.5 5.2 1.6 1.4 4.4 1.2 6.7-.6 2.4-1.9 4.1-2 5.8-.3 1.7-1.7 3.4-1.6 5.8.3 2.3 1.8 5.1 2 6.7.6C39.5 42.2 36 41 32 41z" fill="#3d2a08"/>
+        <path d="M24 49.5q8 6.5 16 0" stroke="#7a2d12" stroke-width="2.4" stroke-linecap="round" fill="#fff6e0"/>
+        <path d="M50 12l1.6 3.4 3.4 1.6-3.4 1.6L50 22l-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#fff3cf" stroke="#d8b36a" stroke-width=".8"/>
+      </svg></span>
       <h1 id="shopName">فروشگاه عطر</h1>
     </a>
 
@@ -356,6 +367,6 @@
   <div id="fbThanks" class="fb-thanks" role="status" tabindex="-1" hidden>ممنون از نظرت ✨</div>
 </div>
 
-<script src="app.js?v=20261216c" defer></script>
+<script src="app.js?v=20261216d" defer></script>
 </body>
 </html>

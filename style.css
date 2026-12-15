@@ -1355,3 +1355,11 @@ html .hero .hv-btns{justify-content:flex-start}
 html .hero .hv-btn{color:#3d2a06}
 html .hero::before{display:none}
 @media (max-width:760px){html .hero .slide::after{background:linear-gradient(to top,rgba(28,18,4,.82),rgba(28,18,4,.25) 70%)}html .hero .slide .copy{text-align:center}html .hero .hv-btns{justify-content:center}}
+
+/* ---------- brand: funny mustache bottle + gold name ---------- */
+html .brand .mark{background:none;box-shadow:none;width:52px;height:52px;border-radius:0;filter:drop-shadow(0 4px 8px rgba(120,85,20,.35));animation:lgWob 4.5s ease-in-out infinite;transform-origin:50% 90%}
+html .brand .mark svg{width:52px;height:52px;display:block}
+@keyframes lgWob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){html .brand .mark{animation:none}}
+html[data-theme] .brand h1,html .brand h1{font-size:26px;font-weight:900;letter-spacing:.3px;background:linear-gradient(180deg,#d9a93a,#8a5a0c);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 rgba(255,240,190,.9))}
+@media (max-width:760px){html .brand h1{font-size:22px}html .brand .mark,html .brand .mark svg{width:44px;height:44px}}
