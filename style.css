@@ -1329,32 +1329,17 @@ html[data-theme="day"] #q::placeholder{color:#7a8a82}
 .ig-box img{background:#fff;border-radius:8px;padding:3px;flex:none}
 .ig-box span{font-size:13px;line-height:1.7}.ig-box small{display:block;opacity:.6;font-size:11px}
 
-/* ---------- champagne & gold banner ---------- */
-html .hero{background:#f1dfae!important;border:1px solid rgba(255,243,207,.9)!important;box-shadow:0 22px 50px rgba(160,120,40,.30),inset 0 1px 0 rgba(255,255,255,.8)!important}
-html .hero .hv{background:radial-gradient(90% 120% at 50% 15%,#fffaf0 0%,#f6e6ba 42%,#e2c27a 100%)}
-html .hero .hv-floor{background:linear-gradient(180deg,#e6c987,#c79d48),repeating-linear-gradient(115deg,rgba(255,255,255,.18) 0 2px,transparent 2px 26px);box-shadow:inset 0 2px 0 rgba(255,255,255,.7)}
-html .hero .hv-ped i{background:radial-gradient(120% 140% at 30% 20%,#fff3cf,#e7cb8a 55%,#b98a32)}
-html .hero .hv-ray{opacity:.9}
-html .hero .slide::after{display:none}
-html .hero::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.35) 50%,transparent 62%)}
-html .hero .slide .copy h2{color:#5a4113!important;text-shadow:0 2px 0 rgba(255,255,255,.75)}
-html .hero .slide .copy .sub{color:#6b5524!important}
-html .hero .hv-btn{color:#4a3409;background:linear-gradient(135deg,#f3dc9c,#d4a94c);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 20px rgba(160,120,40,.35)}
-html .hero .hnav{background:rgba(255,255,255,.8);color:#5a4113;border-color:rgba(160,120,40,.4)}
-html .hero .dot{background:rgba(90,65,19,.2)}
-html .hero .dot i,html .hero .dot.on i{background:linear-gradient(90deg,#b98a2e,#e8c970)}
+html .hero .hv-btn{color:#3d2a06;background:linear-gradient(135deg,#f3dc9c,#d4a94c);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 20px rgba(0,0,0,.25)}
 
 /* ---------- photo hero ---------- */
 html .hero .hp{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);transition:transform 9s linear}
 html .hero .slide.on .hp{transform:scale(1)}
-html .hero .slide::after{display:block;background:linear-gradient(to left,rgba(28,18,4,.78) 0%,rgba(40,27,8,.45) 45%,rgba(40,27,8,.05) 80%),linear-gradient(to top,rgba(28,18,4,.45),transparent 40%)}
-html .hero .slide .copy{text-align:right}
+html .hero .slide:has(.hp)::after{display:block;background:linear-gradient(to left,rgba(28,18,4,.78) 0%,rgba(40,27,8,.45) 45%,rgba(40,27,8,.05) 80%),linear-gradient(to top,rgba(28,18,4,.45),transparent 40%)}
+html .hero .slide:has(.hp) .copy{text-align:right}
 html .hero .slide .copy h2{color:#fff3cf!important;text-shadow:0 4px 24px rgba(0,0,0,.55)}
 html .hero .slide .copy .hp-sub{margin-top:10px;color:#f7ecd2;font-size:clamp(14px,1.6vw,18px);text-shadow:0 2px 12px rgba(0,0,0,.5)}
-html .hero .hv-btns{justify-content:flex-start}
-html .hero .hv-btn{color:#3d2a06}
-html .hero::before{display:none}
-@media (max-width:760px){html .hero .slide::after{background:linear-gradient(to top,rgba(28,18,4,.82),rgba(28,18,4,.25) 70%)}html .hero .slide .copy{text-align:center}html .hero .hv-btns{justify-content:center}}
+html .hero .slide:has(.hp) .hv-btns{justify-content:flex-start}
+@media (max-width:760px){html .hero .slide:has(.hp)::after{background:linear-gradient(to top,rgba(28,18,4,.82),rgba(28,18,4,.25) 70%)}html .hero .slide:has(.hp) .copy{text-align:center}html .hero .slide:has(.hp) .hv-btns{justify-content:center}}
 
 /* ---------- brand: funny mustache bottle + gold name ---------- */
 html .brand .mark{background:none;box-shadow:none;width:52px;height:52px;border-radius:0;filter:drop-shadow(0 4px 8px rgba(120,85,20,.35));animation:lgWob 4.5s ease-in-out infinite;transform-origin:50% 90%}
