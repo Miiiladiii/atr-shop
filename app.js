@@ -892,7 +892,7 @@ async function load() {
   if (changed) save();
   $("#shopName").textContent = c.shopName;
   $("#footShop").textContent = c.shopName;
-  $("#footContact").textContent = c.contact || "";
+  $("#footContact").textContent = c.contact ? "میلاد شیخ: " + c.contact : "";
   CFG_C = c;
   applyContact(c);
   HOME_TITLE = c.shopName + " · عطرهای زمستانی";
