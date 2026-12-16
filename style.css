@@ -1393,3 +1393,18 @@ html .topbar::after{content:"";position:absolute;inset-inline:0;bottom:0;height:
   html .brand .tag::before,html .brand .tag::after{width:10px}
 }
 @media (max-width:380px){html .brand .tag{display:none}}
+
+/* ---------- animated spray logo ---------- */
+html .brand .mark{overflow:visible;position:relative;z-index:2;filter:drop-shadow(0 4px 8px rgba(5,71,58,.3))}
+html .brand .mark svg{overflow:visible}
+html .brand .bt{position:relative;z-index:1}
+.mist{fill:#d9ad4a}.mist circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:sprayOnce 1.5s ease-out calc(1.2s + var(--d)) 1 both}
+.brand:hover .mist circle,.brand:focus-visible .mist circle,.brand:active .mist circle{animation:spray 1.6s ease-out var(--d) infinite}
+.pump{transform-box:fill-box;transform-origin:50% 100%}
+.brand:hover .pump,.brand:focus-visible .pump,.brand:active .pump{animation:press 1.6s ease-in-out infinite}
+@keyframes spray{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(3.2)}}
+@keyframes sprayOnce{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:.95}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(3.2)}}
+@keyframes press{0%,100%{transform:translateY(0)}6%,22%{transform:translateY(2.4px)}}
+@media (prefers-reduced-motion:reduce){.mist circle,.pump{animation:none!important}}
+
+html .brand .bt{justify-content:center}
