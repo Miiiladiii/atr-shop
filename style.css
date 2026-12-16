@@ -1439,3 +1439,11 @@ html body .brand h1{
   45%{filter:drop-shadow(0 0 7px rgba(233,196,106,.9)) drop-shadow(0 0 16px rgba(233,196,106,.5));letter-spacing:.6px}
   75%,100%{background-position:-60% 0,0 0;filter:none;letter-spacing:0}}
 @media (prefers-reduced-motion:reduce){html body .brand h1{animation:none!important}}
+
+/* rotating word line */
+.swap{display:flex;justify-content:center;align-items:baseline;gap:.4em;margin:14px auto 2px;font-size:clamp(17px,2.4vw,24px);font-weight:700;color:#4a4a3f;text-align:center}
+.sw-box{display:inline-block;min-width:5.6em;text-align:center;overflow:hidden;height:1.7em;line-height:1.7em;vertical-align:bottom}
+.sw-word{display:inline-block;font-weight:900;background:linear-gradient(100deg,#0b7a5c,#b98a2e);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;transition:transform .32s ease,opacity .32s ease}
+.sw-word.out{transform:translateY(-110%);opacity:0}
+.sw-word.in{animation:swIn .4s ease-out}
+@keyframes swIn{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}

@@ -1362,6 +1362,17 @@ contact();
 feedback();
 /* aurora and snow are off (calm theme, faster on phones) */
 startHero();
+(() => {
+  const el = document.getElementById("swWord");
+  if (!el || REDUCE) return;
+  const W = ["اورجینال", "ماندگار", "مردانه", "زنانه", "خاص", "زمستانی", "دلبر"];
+  let i = 0;
+  setInterval(() => {
+    if (document.hidden) return;
+    el.classList.add("out");
+    setTimeout(() => { i = (i + 1) % W.length; el.textContent = W[i]; el.classList.remove("out"); el.classList.add("in"); setTimeout(() => el.classList.remove("in"), 400); }, 320);
+  }, 2400);
+})();
 reveal(document);
 route(false);   // a #/p/<id> link shows the loading state until the data arrives
 load().catch(() => {
