@@ -543,8 +543,7 @@ const PHOTO_SLIDES = [
   { img: "img/hero/h4.webp", title: "عطر مردانه", sub: "عود، چوب و عنبر؛ جذاب و ماندگار", btns: [{ label: "مردانه", g: "men" }] }
 ];
 function computeSlides() {
-  SLIDES = PHOTO_SLIDES.map(d => ({ ...d, scene: () => `<div class="hp" style="background-image:url(${d.img});background-position:${d.pos || "center"}"></div>` }));
-  return;
+  const occ = PHOTO_SLIDES.slice(0, 2).map(d => ({ ...d, scene: () => `<div class="hp" style="background-image:url(${d.img});background-position:${d.pos || "center"}"></div>` }));
   const pool = heroPool(), used = new Set();
   SLIDES = SLIDE_DEFS.map(d => {
     const l = d.pick([...pool]).filter(p => !used.has(p.id));
@@ -552,6 +551,7 @@ function computeSlides() {
     l.forEach(p => used.add(p.id));
     return { ...d, scene: () => heroScene(l[0], l[1]) };
   }).filter(Boolean);
+  SLIDES = [...occ, ...SLIDES];
   if (!SLIDES.length) SLIDES = [{ title: "عطرهای منتخب", btns: [{ label: "دیدن عطرها" }], scene: () => heroScene(null, null) }];
 }
 let hIdx = 0, hHover = false, hFocus = false, hTimer = null;
