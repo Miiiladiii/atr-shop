@@ -1380,7 +1380,7 @@ html .brand .mark{display:grid!important;place-items:center;width:56px;height:56
 html .brand:hover .mark{transform:rotate(-6deg) scale(1.04)}
 html .brand .mark svg{width:56px;height:56px;display:block}
 html .brand .bt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2;gap:2px;min-width:0}
-html .brand h1{font-size:31px;font-weight:900;letter-spacing:0;background:linear-gradient(100deg,#064e3b 0%,#0f8a68 38%,#b98a2e 78%,#8a6414 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
+html body .brand h1{font-size:31px!important;font-weight:900;letter-spacing:0;background:linear-gradient(100deg,#064e3b 0%,#0f8a68 38%,#b98a2e 78%,#8a6414 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none}
 html .brand .tag{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;color:#7a6a3c;white-space:nowrap}
 html .brand .tag::before,html .brand .tag::after{content:"";width:16px;height:1px;background:linear-gradient(90deg,transparent,#c79d48)}
 html .brand .tag::after{background:linear-gradient(90deg,#c79d48,transparent)}
@@ -1388,7 +1388,7 @@ html .topbar{background:linear-gradient(180deg,#ffffff,#fbf6e8)!important;border
 html .topbar::after{content:"";position:absolute;inset-inline:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#d9b45b 20%,#12a57c 50%,#d9b45b 80%,transparent);pointer-events:none}
 @media (max-width:760px){
   html .brand .mark,html .brand .mark svg{width:44px;height:44px}
-  html .brand h1{font-size:25px}
+  html body .brand h1{font-size:25px!important}
   html .brand .tag{font-size:10px}
   html .brand .tag::before,html .brand .tag::after{width:10px}
 }
