@@ -1423,3 +1423,19 @@ html .brand .mark svg{width:76px;height:61px}
 html .brand .mark{width:76px;height:68px}html .brand .mark svg{width:76px;height:68px}
 @media (max-width:760px){html .brand .mark,html .brand .mark svg{width:58px;height:52px}}
 .pump{transform-box:view-box;transform-origin:center}
+
+/* spray hits the name: gold shimmer sweep + glow */
+html body .brand h1{
+  background-image:linear-gradient(100deg,transparent 38%,rgba(255,250,222,.98) 50%,transparent 62%),linear-gradient(100deg,#064e3b 0%,#0f8a68 38%,#b98a2e 78%,#8a6414 100%);
+  background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:160% 0,0 0;
+  animation:nameHitOnce 1.6s ease-out 1.5s 1 both}
+.brand:hover h1,.brand:focus-visible h1,.brand:active h1{animation:nameHit 1.6s ease-out infinite}
+@keyframes nameHit{
+  0%,18%{background-position:160% 0,0 0;filter:none;letter-spacing:0}
+  45%{filter:drop-shadow(0 0 7px rgba(233,196,106,.9)) drop-shadow(0 0 16px rgba(233,196,106,.5));letter-spacing:.6px}
+  75%,100%{background-position:-60% 0,0 0;filter:none;letter-spacing:0}}
+@keyframes nameHitOnce{
+  0%,18%{background-position:160% 0,0 0;filter:none;letter-spacing:0}
+  45%{filter:drop-shadow(0 0 7px rgba(233,196,106,.9)) drop-shadow(0 0 16px rgba(233,196,106,.5));letter-spacing:.6px}
+  75%,100%{background-position:-60% 0,0 0;filter:none;letter-spacing:0}}
+@media (prefers-reduced-motion:reduce){html body .brand h1{animation:none!important}}
