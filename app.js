@@ -1,4 +1,14 @@
 var API = typeof API === 'string' ? API : '';
+var API2 = "https://atr.atremandegar.workers.dev";
+function apiF(path, opts) {
+  opts = opts || {};
+  function go(base, ms) {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, ms);
+    var o = {}; for (var k in opts) o[k] = opts[k]; o.signal = c.signal;
+    return fetch(base + path, o).then(function (r) { clearTimeout(t); if (r.status >= 500) throw new Error("srv"); return r; }, function (e) { clearTimeout(t); throw e; });
+  }
+  return go(API, 9000).catch(function () { return go(API2, 15000); });
+}
 "use strict";
 (() => {
 /* ---------- helpers ---------- */
@@ -873,7 +883,7 @@ function reveal(root = document) {
 async function load() {
   // the page already started these two requests in <head> (in parallel with this script), reuse them once
   const early = window.__early; window.__early = null;
-  const rq = early ? early.state : fetch("state.json", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r; }).catch(() => fetch(API + "/api/state", { cache: "no-store" }));
+  const rq = early ? early.state : fetch("state.json", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r; }).catch(() => apiF("/api/state", { cache: "no-store" }));
   const mq = early ? early.cut : fetch("cut/manifest.json");
   const r = await rq;
   if (!r.ok) throw new Error("state " + r.status);
@@ -1159,7 +1169,7 @@ function wire() {
     };
     btn.disabled = true; btn.textContent = "در حال ثبت…";
     try {
-      const r = await fetch(API+"/api/order", { method: "POST", body: JSON.stringify(d) });
+      const r = await apiF("/api/order", { method: "POST", body: JSON.stringify(d) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { err.textContent = j.error || "ثبت سفارش انجام نشد. دوباره تلاش کنید."; return; }
       cart = {}; save();
@@ -1322,7 +1332,7 @@ function feedback() {
     const label = send.textContent;
     send.textContent = "در حال ارسال…";
     try {
-      const r = await fetch(API+"/api/feedback", {
+      const r = await apiF("/api/feedback", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name: nm.value.trim(), text })

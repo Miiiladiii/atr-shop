@@ -1408,3 +1408,18 @@ html .brand .bt{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.mist circle,.pump{animation:none!important}}
 
 html .brand .bt{justify-content:center}
+
+html .brand .mark{width:76px;height:61px;border-radius:0}
+html .brand .mark svg{width:76px;height:61px}
+.cone{opacity:0;transform-box:fill-box;transform-origin:100% 50%;animation:coneOnce 1.5s ease-out 1.2s 1 both}
+.brand:hover .cone,.brand:focus-visible .cone,.brand:active .cone{animation:cone 1.6s ease-out infinite}
+@keyframes cone{0%{opacity:0;transform:scaleX(.2)}10%{opacity:1}55%{opacity:.35}100%{opacity:0;transform:scaleX(1)}}
+@keyframes coneOnce{0%{opacity:0;transform:scaleX(.2)}10%{opacity:1}55%{opacity:.35}100%{opacity:0;transform:scaleX(1)}}
+@keyframes press{0%,100%{transform:translateY(0)}6%,24%{transform:translateY(3px)}}
+.pump{transform-box:view-box;transform-origin:center}
+@media (max-width:760px){html .brand .mark,html .brand .mark svg{width:58px;height:46px}}
+@media (prefers-reduced-motion:reduce){.cone{animation:none!important}}
+
+html .brand .mark{width:76px;height:68px}html .brand .mark svg{width:76px;height:68px}
+@media (max-width:760px){html .brand .mark,html .brand .mark svg{width:58px;height:52px}}
+.pump{transform-box:view-box;transform-origin:center}
