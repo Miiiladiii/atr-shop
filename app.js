@@ -173,7 +173,7 @@ function badge(p) {
 }
 function card(p, i = 0) {
   const id = String(p.id), ok = inStock(p), g = gender(p), sc = hasScent(p), line = String(p.scent || "").trim();
-  const lon = String(p.longevity || "").trim(), href = hashOf(p);
+  const lon = (lonScore(p) > 10 ? "" : String(p.longevity || "").trim()), href = hashOf(p);
   const inner = `<span class="halo" aria-hidden="true"></span>${drift(p)}${art(p)}`;
   const mx = metaExtra(p);
   const stage = `<a class="stage" href="${href}" aria-label="${esc(p.name)}: مشاهده جزئیات">${inner}</a>`;
@@ -186,7 +186,7 @@ function card(p, i = 0) {
    ${line ? `<p class="scent-line">${esc(line)}</p>` : ""}
    ${lon ? `<p class="lon-line" title="ماندگاری">${CLOCK}<span>${esc(lon)}</span></p>` : ""}
    ${badge(p) ? `<p class="bdg-row">${badge(p)}</p>` : ""}
-   <div class="pr-row"><div class="price">${p.discount > 0 && p.fullPrice > p.pricePerMl ? `<s class="old">${fa(p.fullPrice)}</s> <span class="off">٪${fa(p.discount)} تخفیف</span><br>` : ""}${fa(p.pricePerMl)} <small>تومان هر میل (گرم)</small></div>
+   <div class="pr-row"><div class="price">${p.pricePerMl > 0 ? `${p.discount > 0 && p.fullPrice > p.pricePerMl ? `<s class="old">${fa(p.fullPrice)}</s> <span class="off">٪${fa(p.discount)} تخفیف</span><br>` : ""}${fa(p.pricePerMl)} <small>تومان هر میل (گرم)</small>` : '<small>قیمت به‌زودی</small>'}</div>
     <div class="pr-acts">${sc ? `<button type="button" class="scent-btn" data-scent="${esc(id)}">رایحه‌ها</button>` : ""}<a class="detail-link" href="${href}">مشاهده جزئیات</a></div></div>
    ${buyBlock(p)}
   </div>
@@ -202,7 +202,7 @@ function tiersHtml(p, baseLabel) {
 }
 function renderScent(p) {
   const id = String(p.id), line = String(p.scent || "").trim(), season = String(p.season || "").trim();
-  const lon = String(p.longevity || "").trim();
+  const lon = (lonScore(p) > 10 ? "" : String(p.longevity || "").trim());
   const tiers = tiersHtml(p, "رایحه اصلی");
   const mx = metaExtra(p);
   $("#scMeta").innerHTML = GN[gender(p)] + (mx ? ` <span class="bl">· ${mx}</span>` : "");
