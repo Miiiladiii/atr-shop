@@ -1361,3 +1361,15 @@ html .brand h1 .cl{display:inline-block;padding:0 1px;margin:0 -1px;font-weight:
 
 /* for now: only the plain name, no mark (set display back to grid to bring the :D face back) */
 html .brand .mark{display:none}
+
+/* day theme: dialogs (contact / feedback) must be light with dark text */
+html[data-theme="day"] .fb-card{background:#fffdf6!important;color:#2b2a25!important;border:1px solid #e6dcc3!important;box-shadow:0 20px 50px rgba(60,45,15,.28)!important}
+html[data-theme="day"] .fb-card h2,html[data-theme="day"] .fb-card .ct-more-t,html[data-theme="day"] .fb-card .ct-big{color:#2b2a25!important}
+html[data-theme="day"] .fb-card .ct-num,html[data-theme="day"] .fb-card .ct-hours,html[data-theme="day"] .fb-card .ct-done p,html[data-theme="day"] .fb-card .ct-c2{color:#5d5a50!important}
+html[data-theme="day"] .fb-card .ct-num b{color:#8a6414!important}
+html[data-theme="day"] .fb-card .ct-wa{background:#e3f4ec;border-color:#9fd3bc}
+html[data-theme="day"] .fb-card .ct-wa .ico{stroke:#0b7a5c}
+html[data-theme="day"] .fb-card .ct-tel{background:#f8efd6;border-color:#e0c98a}
+html[data-theme="day"] .fb-card .ct-tel .ico{stroke:#8a6414}
+html[data-theme="day"] .fb-card .ct-link{background:#fff;color:#2b2a25;border-color:#d9cfb4}
+html[data-theme="day"] .fb-card .icon-btn{background:#f3ead2;color:#2b2a25}
