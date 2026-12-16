@@ -16,7 +16,7 @@
 <script>window.addEventListener("error",function(e){var d=document.getElementById("dbg")||document.body.appendChild(Object.assign(document.createElement("pre"),{id:"dbg"}));d.style.cssText="position:fixed;z-index:99999;bottom:0;left:0;right:0;max-height:40vh;overflow:auto;margin:0;padding:8px;background:#400;color:#fff;font:11px monospace;direction:ltr;white-space:pre-wrap";d.textContent+=(e.message||"error")+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+"\n"});</script>
 <script>var API="https://atr.atremandegar.workers.dev";</script>
 <script>window.__early={state:fetch("state.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return fetch(API+"/api/state",{cache:"no-store"})}),cut:fetch("cut/manifest.json")};window.__early.state.catch(function(){});window.__early.cut.catch(function(){})</script>
-<link rel="stylesheet" href="style.css?v=20261216l">
+<link rel="stylesheet" href="style.css?v=20261216m">
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 </head>
 <body class="shop">
@@ -38,8 +38,8 @@
 <header class="topbar">
   <div class="wrap top-in">
     <a class="brand" href="#top" aria-label="صفحه اصلی">
-      <span class="mark" aria-hidden="true"><b class="smile">:D</b></span>
-      <h1 id="shopName">فروشگاه عطر</h1>
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 56 56" width="56" height="56"><defs><linearGradient id="lgE" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b58a"/><stop offset="1" stop-color="#05473a"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset="1" stop-color="#d4a94c"/></linearGradient></defs><circle cx="28" cy="28" r="26" fill="url(#lgE)" stroke="url(#lgG)" stroke-width="2.5"/><circle cx="28" cy="28" r="21.5" fill="none" stroke="#f3dc9c" stroke-opacity=".45" stroke-width=".8"/><rect x="23.5" y="11" width="9" height="6" rx="1.6" fill="url(#lgG)"/><rect x="26" y="16.5" width="4" height="4" fill="url(#lgG)"/><path d="M19 27c0-4 2.6-6.5 6-6.5h6c3.4 0 6 2.5 6 6.5v11.5c0 3-2.2 5.2-5.2 5.2H24.200c-3 0-5.200-2.200-5.200-5.200z" fill="none" stroke="url(#lgG)" stroke-width="2"/><path d="M22.500 32c3.500-2 7.500 2 11 0v6.500c0 1.800-1.400 3.200-3.200 3.200h-4.600c-1.800 0-3.200-1.400-3.200-3.200z" fill="url(#lgG)" opacity=".9"/><path d="M42 13l1.100 2.600 2.600 1.100-2.600 1.100L42 20.400l-1.100-2.600-2.600-1.100 2.600-1.100z" fill="#fff0c2"/></svg></span>
+      <span class="bt"><h1 id="shopName">فروشگاه عطر</h1><small class="tag">عطرهای اورجینال · ارسال به سراسر ایران</small></span>
     </a>
 
     <div class="search" role="search">
@@ -356,6 +356,6 @@
   <div id="fbThanks" class="fb-thanks" role="status" tabindex="-1" hidden>ممنون از نظرت ✨</div>
 </div>
 
-<script src="app.js?v=20261216l" defer></script>
+<script src="app.js?v=20261216m" defer></script>
 </body>
 </html>
