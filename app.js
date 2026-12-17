@@ -1265,14 +1265,16 @@ function applyContact(c) {
   $$("[data-wa]").forEach(a => { a.hidden = !waUrl; if (waUrl) a.href = waUrl; });
   $$("[data-tel]").forEach(a => { a.hidden = !telUrl; if (telUrl) a.href = telUrl; });
   $$("[data-contact]").forEach(box => { box.hidden = !(waUrl || telUrl); });
-  $("#ctPhone").textContent = tel ? faDigits(String(c.phone || "").trim()) : "";
-  $("#ctNum").hidden = !tel;
-  const c2 = c.contact2 || null, p2 = c2 ? String(c2.phone || "").replace(/[^\d+]/g, "") : "", w2 = c2 ? String(c2.whatsapp || "").replace(/\D/g, "") : "";
-  const more = $("#ctMore"), f2 = $("#footContact2");
-  if (more) { more.hidden = !p2; more.innerHTML = p2 ? `<p class="ct-more-t">${esc(c2.name || "")}</p><div class="ct-links">${w2 ? `<a class="ct-link" href="https://wa.me/${w2}?text=${encodeURIComponent(WA_TEXT)}" target="_blank" rel="noopener">واتساپ</a>` : ""}<a class="ct-link" href="tel:${p2}">تماس تلفنی</a></div><p class="ct-num"><b dir="ltr">${faDigits(c2.phone)}</b></p>` : ""; }
+  const f2 = $("#footContact2"), c2 = c.contact2 || null, p2 = c2 ? String(c2.phone || "").replace(/[^\d+]/g, "") : "";
+  const people = [{ name: "میلاد شیخ", phone: c.phone, whatsapp: c.whatsapp }, c2 ? { name: c2.name, phone: c2.phone, whatsapp: c2.whatsapp } : null].filter(x => x && String(x.phone || "").replace(/\D/g, ""));
+  const more = $("#ctMore");
+  if (more) more.innerHTML = people.map(x => {
+    const ph = String(x.phone).replace(/[^\d+]/g, ""), w = String(x.whatsapp || "").replace(/\D/g, "");
+    return `<div class="ct-p"><div class="ct-p-h"><b>${esc(x.name || "")}</b><span dir="ltr">${faDigits(String(x.phone).trim())}</span></div><div class="ct-p-b">${w ? `<a class="ct-btn wa" href="https://wa.me/${w}?text=${encodeURIComponent(WA_TEXT)}" target="_blank" rel="noopener">واتساپ</a>` : ""}<a class="ct-btn tel" href="tel:${ph}">تماس تلفنی</a></div></div>`;
+  }).join("");
   if (f2) { f2.hidden = !p2; f2.innerHTML = p2 ? `${esc(c2.name || "")}: <a href="tel:${p2}" dir="ltr">${faDigits(c2.phone)}</a>` : ""; }
-  $("#ctOpen").hidden = !(wa || p2);
-  if (!wa && !p2) closeContact();
+  $("#ctOpen").hidden = !people.length;
+  if (!people.length) closeContact();
 }
 let ctLast = null;
 function openContact() {

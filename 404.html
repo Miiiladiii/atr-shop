@@ -20,7 +20,7 @@
 <script>window.addEventListener("error",function(e){var d=document.getElementById("dbg")||document.body.appendChild(Object.assign(document.createElement("pre"),{id:"dbg"}));d.style.cssText="position:fixed;z-index:99999;bottom:0;left:0;right:0;max-height:40vh;overflow:auto;margin:0;padding:8px;background:#400;color:#fff;font:11px monospace;direction:ltr;white-space:pre-wrap";d.textContent+=(e.message||"error")+" @"+(e.filename||"").split("/").pop()+":"+e.lineno+"\n"});</script>
 <script>var API="https://api.atremashadi.ir";</script>
 <script>window.__early={state:fetch("state.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r}).catch(function(){return fetch(API+"/api/state",{cache:"no-store"})}),cut:fetch("cut/manifest.json")};window.__early.state.catch(function(){});window.__early.cut.catch(function(){})</script>
-<link rel="stylesheet" href="style.css?v=20261217j">
+<link rel="stylesheet" href="style.css?v=20261217k">
 <script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
 </head>
 <body class="shop">
@@ -322,16 +322,7 @@
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <a class="ct-big ct-wa" data-wa target="_blank" rel="noopener">
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5c-4.4 0-8 2.9-8 6.6 0 2 1 3.8 2.7 5L6 20.5l4.3-2c.6.1 1.2.2 1.7.2 4.4 0 8-2.9 8-6.6s-3.6-6.6-8-6.6z"/><path d="M8.8 11h.01M12 11h.01M15.2 11h.01"/></svg>
-      <span>واتساپ</span>
-    </a>
-    <a class="ct-big ct-tel" data-tel>
-      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4.2-2 1.4a11 11 0 0 0 5.8 5.8l1.4-2 4.2 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7 2 2 0 0 1 6.6 3.5z"/></svg>
-      <span>تماس تلفنی</span>
-    </a>
-    <div id="ctMore" class="ct-more" hidden></div>
-    <p class="ct-num" id="ctNum"><span>میلاد شیخ:</span> <b id="ctPhone" dir="ltr"></b></p>
+    <div id="ctMore" class="ct-people"></div>
     <p class="ct-hours">پاسخگویی در ساعات کاری</p>
   </section>
 </div>
@@ -366,6 +357,6 @@
   <div id="fbThanks" class="fb-thanks" role="status" tabindex="-1" hidden>ممنون از نظرت ✨</div>
 </div>
 
-<script src="app.js?v=20261217j" defer></script>
+<script src="app.js?v=20261217k" defer></script>
 </body>
 </html>

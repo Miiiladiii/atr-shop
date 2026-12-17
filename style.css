@@ -1525,3 +1525,13 @@ html body .card.out .bdg-row{display:none}
   .fb-fab:hover,.ct-fab:hover{width:auto;padding:0 16px!important;border-radius:23px}
   .fb-fab:hover span,.ct-fab:hover span{display:inline}
 }
+/* contact dialog: one identical card per person */
+.ct-people{display:grid;gap:12px;margin:6px 0 10px}
+.ct-p{border:1px solid rgba(11,122,92,.22);border-radius:18px;padding:14px;background:rgba(255,255,255,.55)}
+.ct-p-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.ct-p-h b{font-size:17px;color:#2b2a25}.ct-p-h span{font-weight:800;letter-spacing:1px;color:#8a6414;font-size:16px}
+.ct-p-b{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct-btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent}
+.ct-btn.wa{background:#e5f3ec;color:#0b5a44;border-color:#a9d1bf}
+.ct-btn.tel{background:#f6efd9;color:#7a5a10;border-color:#dcc58a}
+.ct-btn:active{transform:scale(.98)}
