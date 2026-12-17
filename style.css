@@ -1505,3 +1505,10 @@ html body .card.out .photo img,html body .card.out .stage{filter:grayscale(1);op
 html body .card.out h3,html body .card.out .name-btn,html body .card.out .scent-line,html body .card.out .lon-line,html body .card.out .meta,html body .card.out .price{color:#8b8a84!important}
 html body .card.out .oos{background:#3c3b36!important;color:#fff!important;border:0!important;font-size:13px;padding:5px 14px}
 html body .card.out .bdg-row{display:none}
+
+/* SEO crawlable lists (visible, quiet) */
+.seo-list,.seo-prod{margin:28px auto 0;padding:18px 0;border-top:1px solid rgba(0,0,0,.08);font-size:13px;line-height:2;color:#556}
+.seo-list h2,.seo-prod h2{font-size:15px;margin:0 0 8px;color:#0b5a44}
+.seo-list ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.seo-list a,.seo-prod a{color:#556;text-decoration:none}.seo-list a:hover,.seo-prod a:hover{color:#0b5a44;text-decoration:underline}
+.seo-prod p{margin:2px 0}

@@ -940,7 +940,7 @@ const GFOR = { men: "آقایان", women: "بانوان", unisex: "آقایان
 const DT = { open: false, id: null, gal: [], idx: 0, y: 0 };  // y = catalog scroll before opening
 let INTERNAL = false;   // the detail page was opened by a click inside the shop (back = history.back)
 let HOME_TITLE = "";
-{ const m = /^\/p\/(.+)$/.exec(location.pathname); if (m) history.replaceState(null, "", "/#/p/" + m[1]); }
+{ const m = /^\/p\/([^/]+)/.exec(location.pathname); if (m) history.replaceState(null, "", "/#/p/" + m[1]); }
 let gx = null;          // gallery swipe start x
 const routeId = () => {
   const m = /^#\/p\/(.+)$/.exec(location.hash);
