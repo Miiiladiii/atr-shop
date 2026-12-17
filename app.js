@@ -20,7 +20,8 @@ const ascii = s => String(s ?? "").replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸�
 const norm = s => ascii(String(s ?? "")).replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/‌/g, "").toLowerCase().trim();
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-const LOW = !!((navigator.connection && navigator.connection.saveData) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 2));   // weak phone / data saver: lighter background
+const LOW = true;   // always light background: no WebGL shader, no snow canvas, no glass blur (heavy on many phones/laptops, slow to open)
+document.documentElement.classList.add("low");
 const smooth = () => (REDUCE ? "auto" : "smooth");
 
 const GN = { men: "مردانه", women: "زنانه", unisex: "یونیسکس" };

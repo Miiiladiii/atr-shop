@@ -1545,3 +1545,7 @@ html[data-theme="day"] .dt-stock.no{color:#8a2b2b!important;background:#fbeaea!i
 html[data-theme="day"] .dt-chip{color:#0b5a44!important;background:#f3efe2!important}
 /* desktop detail: the buy box sits right under the name, not after the long spec list */
 @media (min-width:860px){ .dt-info .dt-head{order:-2} .dt-info .dt-order{order:-1} }
+/* light mode (always on): no glass blur, static background */
+html.low *,html.low *::before,html.low *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.low .aurora-css i,html.low .mountains *{animation:none!important}
+html.low #snow{display:none!important}

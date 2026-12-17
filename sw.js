@@ -1,4 +1,4 @@
-const V="v20261217n";
+const V="v20261217o";
 self.addEventListener("install",e=>{self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const put=(r,x)=>{if(x&&x.ok){const y=x.clone();caches.open(V).then(c=>c.put(r,y))}return x};
