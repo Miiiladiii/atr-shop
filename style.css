@@ -1492,3 +1492,5 @@ html .brand .mark svg{width:46px;height:46px}
 html .brand:hover .mark{transform:translateY(-2px)}
 html .brand{gap:10px}
 @media (max-width:760px){html body .brand h1{font-size:25px!important}html .brand .mark,html .brand .mark svg{width:38px!important;height:38px!important}}
+html body header .brand h1#shopName{color:#0b5a44!important;-webkit-text-fill-color:#0b5a44!important;background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-stroke:0!important}
+html body header .brand:hover h1#shopName{color:#8a6414!important;-webkit-text-fill-color:#8a6414!important}
