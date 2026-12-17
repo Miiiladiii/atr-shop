@@ -1394,3 +1394,14 @@ load().catch(() => {
 (() => { const b = document.getElementById("themeBtn"); if (!b) return; const root = document.documentElement;
   const paint = () => { b.firstElementChild.textContent = root.getAttribute("data-theme") === "day" ? "🌙" : "☀️"; const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = root.getAttribute("data-theme") === "day" ? "#f3ead2" : "#082117"; };
   b.addEventListener("click", () => { const t = root.getAttribute("data-theme") === "day" ? "night" : "day"; root.setAttribute("data-theme", t); try { localStorage.setItem("theme", t); } catch (e) {} paint(); }); paint(); })();
+
+// touch screens have no hover: a tap on the logo pours the name in, it drains after a moment
+(() => { const b = document.querySelector(".brand"); if (!b) return; let t;
+  b.addEventListener("touchstart", () => { b.classList.add("pour"); clearTimeout(t); t = setTimeout(() => b.classList.remove("pour"), 2600); }, { passive: true }); })();
+
+// fuller spray: add fine droplets fanning out from the nozzle toward the name
+(() => { const g = document.querySelector(".brand .mist"); if (!g) return; const NS = "http://www.w3.org/2000/svg";
+  for (let i = 0; i < 34; i++) { const c = document.createElementNS(NS, "circle"), a = (Math.random() - .5) * 0.9, d = 22 + Math.random() * 70;
+    c.setAttribute("cx", "28"); c.setAttribute("cy", "11"); c.setAttribute("r", (0.6 + Math.random() * 1.3).toFixed(2));
+    c.style.cssText = `--dx:${(-Math.cos(a) * d).toFixed(1)}px;--dy:${(Math.sin(a) * d).toFixed(1)}px;--d:${(Math.random() * 1.3).toFixed(2)}s`;
+    g.appendChild(c); } })();
