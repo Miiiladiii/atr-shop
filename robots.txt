@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
-Sitemap: https://atr.atremandegar.workers.dev/sitemap.xml
+Sitemap: https://atremashadi.ir/sitemap.xml

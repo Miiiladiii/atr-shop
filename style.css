@@ -1494,3 +1494,14 @@ html .brand{gap:10px}
 @media (max-width:760px){html body .brand h1{font-size:25px!important}html .brand .mark,html .brand .mark svg{width:38px!important;height:38px!important}}
 html body header .brand h1#shopName{color:#0b5a44!important;-webkit-text-fill-color:#0b5a44!important;background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-stroke:0!important}
 html body header .brand:hover h1#shopName{color:#8a6414!important;-webkit-text-fill-color:#8a6414!important}
+
+/* clear availability */
+.stk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;line-height:1;padding:4px 9px;border-radius:999px;margin-inline-end:8px;vertical-align:middle}
+.stk::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stk.in{background:#e3f6ec;color:#0b7a4a}
+.stk.no{background:#ececec;color:#6b6b6b}
+html body .card.out{filter:none!important;opacity:1!important;background:#f1f0ec!important;border-color:#dcdad2!important}
+html body .card.out .photo img,html body .card.out .stage{filter:grayscale(1);opacity:.45}
+html body .card.out h3,html body .card.out .name-btn,html body .card.out .scent-line,html body .card.out .lon-line,html body .card.out .meta,html body .card.out .price{color:#8b8a84!important}
+html body .card.out .oos{background:#3c3b36!important;color:#fff!important;border:0!important;font-size:13px;padding:5px 14px}
+html body .card.out .bdg-row{display:none}

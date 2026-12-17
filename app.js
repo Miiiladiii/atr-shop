@@ -131,12 +131,14 @@ const drift = p => {
 };
 
 /* ---------- real bottle photo (falls back to the SVG bottle on error) ---------- */
-const photoUrl = p => { const s = String(p.image ?? "").trim(); return /^https:\/\//i.test(s) ? esc(s) : ""; };
+const locImg = u => { const m = /\/products\/w\d+\/([\w.-]+?)\.(?:jpe?g|png|webp)$/i.exec(u); return m ? "img/p/" + m[1] + ".webp" : u; };
+window.imgFail = (el, orig) => { if (orig && !el.dataset.fb) { el.dataset.fb = "1"; el.src = orig; } else if (el.parentNode) el.parentNode.classList.add("bad"); };
+const photoUrl = p => { const s = String(p.image ?? "").trim(); return /^https:\/\//i.test(s) ? esc(locImg(s)) : ""; };
 const hasPhoto = p => !!photoUrl(p);
 function art(p, cls = "") {
   const src = photoUrl(p);
   if (!src) return bottle(p);
-  return `<span class="photo ${cls}"><img src="${src}" alt="${esc(p.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('bad')"></span>${bottle(p)}`;
+  return `<span class="photo ${cls}"><img src="${src}" alt="${esc(p.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="imgFail(this,'${esc(String(p.image ?? "").trim())}')"></span>${bottle(p)}`;
 }
 const metaExtra = p => [p.brand, p.year].map(x => String(x ?? "").trim()).filter(Boolean).map(esc).join(" · ");
 
@@ -164,7 +166,7 @@ function buyBlock(p) {
   if (ok && open) {
     const { m0, html } = mlHtml(p);
     return `${html}
-     <div class="buy"><div class="sum">جمع <b class="live">${fa(m0 * p.pricePerMl)}</b> تومان</div><button type="button" class="btn add" data-add="${esc(id)}">${cart[id] != null ? "در سبد (ثبت سفارش)" : "خرید"}</button></div>`;
+     <div class="buy"><div class="sum">جمع <b class="live">${fa(m0 * p.pricePerMl)}</b> تومان</div><button type="button" class="btn add" data-add="${esc(id)}">${cart[id] != null ? "در سبد ✓" : "خرید"}</button></div>`;
   }
   if (ok) return `<div class="buy"><button type="button" class="btn add" disabled>ثبت سفارش غیرفعال است</button></div>`;
   return "";
@@ -191,7 +193,7 @@ function card(p, i = 0) {
   ${ok ? "" : '<span class="oos">ناموجود</span>'}
   ${stage}
   <div class="body">
-   <div class="meta">${GN[g]}${mx ? ` <span class="bl">· ${mx}</span>` : ""}</div>
+   <div class="meta"><span class="stk ${ok ? "in" : "no"}">${ok ? "موجود" : "ناموجود"}</span>${GN[g]}${mx ? ` <span class="bl">· ${mx}</span>` : ""}</div>
    <h3><a class="name-btn" href="${href}">${esc(p.name)}</a></h3>
    ${line ? `<p class="scent-line">${esc(line)}</p>` : ""}
    ${lon ? `<p class="lon-line" title="ماندگاری">${CLOCK}<span>${esc(lon)}</span></p>` : ""}
@@ -382,7 +384,7 @@ function syncCards() {
     const id = cd.dataset.pid, inC = cart[id] != null;
     cd.classList.toggle("in", inC);
     const b = $("[data-add]", cd);
-    if (b) b.textContent = inC ? "در سبد (ثبت سفارش)" : "خرید";
+    if (b) b.textContent = inC ? "در سبد ✓" : "خرید";
   });
 }
 function bump() {
@@ -989,8 +991,8 @@ function drawGallery() {
   if (!p || !main) return;
   const g = DT.gal, n = g.length;
   DT.idx = n ? clamp(DT.idx, 0, n - 1) : 0;
-  main.innerHTML = n ? `<img src="${esc(g[DT.idx])}" alt="${esc(p.name)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : bottle(p);
-  $("#dtThumbs").innerHTML = n > 1 ? g.map((u, i) => `<button type="button" class="dt-th${i === DT.idx ? " on" : ""}" data-gsel="${i}" aria-label="تصویر ${fa(i + 1)}"${i === DT.idx ? ' aria-current="true"' : ""}><img src="${esc(u)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>`).join("") : "";
+  main.innerHTML = n ? `<img src="${esc(locImg(g[DT.idx]))}" alt="${esc(p.name)}" decoding="async" referrerpolicy="no-referrer" onerror="imgFail(this,'${esc(g[DT.idx])}')">` : bottle(p);
+  $("#dtThumbs").innerHTML = n > 1 ? g.map((u, i) => `<button type="button" class="dt-th${i === DT.idx ? " on" : ""}" data-gsel="${i}" aria-label="تصویر ${fa(i + 1)}"${i === DT.idx ? ' aria-current="true"' : ""}><img src="${esc(locImg(u))}" alt="" onerror="imgFail(this,'${esc(u)}')" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>`).join("") : "";
   $("#dtDots").innerHTML = n > 1 ? g.map((u, i) => `<button type="button" class="dt-dot${i === DT.idx ? " on" : ""}" data-gsel="${i}" aria-label="تصویر ${fa(i + 1)}"></button>`).join("") : "";
   // a picture that fails to load is dropped; with none left the SVG bottle is shown
   $$("img", $("#dtGal")).forEach(im => im.addEventListener("error", () => dropImg(im.getAttribute("src")), { once: true }));
@@ -1021,7 +1023,7 @@ function orderBar(p) {
   return `<div class="dt-order" data-pid="${esc(id)}">
     <div class="dt-top"><span>هر میل (گرم) <b>${fa(p.pricePerMl)}</b> تومان</span><span>جمع <b class="live">${fa(m0 * p.pricePerMl)}</b> تومان</span></div>
     ${html}
-    <button type="button" class="btn add dt-add" data-add="${esc(id)}">${cart[id] != null ? "در سبد (ثبت سفارش)" : "خرید"}</button>
+    <button type="button" class="btn add dt-add" data-add="${esc(id)}">${cart[id] != null ? "در سبد ✓" : "خرید"}</button>
   </div>`;
 }
 function detailHtml(p) {
