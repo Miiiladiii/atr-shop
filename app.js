@@ -923,7 +923,7 @@ async function render(j, mq) {
   $("#footContact").textContent = c.contact ? "میلاد شیخ: " + c.contact : "";
   CFG_C = c;
   applyContact(c);
-  HOME_TITLE = c.shopName + " · عطرهای زمستانی";
+  HOME_TITLE = "عطر مشدی | خرید عطر اورجینال از ۱۵ میل، ارسال به سراسر ایران";
   document.title = HOME_TITLE;
   const open = !!S.round.open;
   document.body.classList.toggle("round-closed", !open);
@@ -986,7 +986,7 @@ function showDetail(id) {
     drawGallery();
     reveal(root);
     requestAnimationFrame(() => $$(".dt-track i", root).forEach(i => { i.style.width = i.dataset.w + "%"; }));
-    document.title = p.name + " · " + S.config.shopName;
+    document.title = "خرید عطر " + p.name + " · " + S.config.shopName;
   } else {
     root.innerHTML = `<div class="empty dt-missing">${FLAKE}<h1 class="dt-name dt-miss" tabindex="-1">عطر پیدا نشد</h1><p>این عطر در فروشگاه نیست یا لینک آن درست نیست.</p><a class="btn ghost" href="#/">بازگشت به همه عطرها</a></div>`;
     document.title = "عطر پیدا نشد · " + S.config.shopName;

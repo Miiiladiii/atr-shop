@@ -1518,3 +1518,10 @@ html body .card.out .bdg-row{display:none}
 .faq details{border-bottom:1px solid rgba(0,0,0,.08);padding:8px 0}
 .faq summary{cursor:pointer;font-weight:600}
 .faq p{margin:6px 0 2px;color:#556}
+/* desktop: compact round floating buttons so they never cover the cards; label shows on hover */
+@media (min-width:900px){
+  .fb-fab,.ct-fab{width:46px;height:46px;padding:0!important;justify-content:center;overflow:hidden;border-radius:50%;inset-inline-start:14px;transition:width .2s,border-radius .2s,transform .2s}
+  .fb-fab span,.ct-fab span{display:none}
+  .fb-fab:hover,.ct-fab:hover{width:auto;padding:0 16px!important;border-radius:23px}
+  .fb-fab:hover span,.ct-fab:hover span{display:inline}
+}
