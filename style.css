@@ -1513,3 +1513,8 @@ html body .card.out .bdg-row{display:none}
 .seo-list a,.seo-prod a{color:#556;text-decoration:none}.seo-list a:hover,.seo-prod a:hover{color:#0b5a44;text-decoration:underline}
 .seo-prod p{margin:2px 0}
 .ig-box img{image-rendering:pixelated;background:#fff;padding:8px!important;border-radius:10px}
+.faq{margin:28px auto 0;padding:16px 0;font-size:14px;line-height:1.9}
+.faq h2{font-size:16px;margin:0 0 8px;color:#0b5a44}
+.faq details{border-bottom:1px solid rgba(0,0,0,.08);padding:8px 0}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin:6px 0 2px;color:#556}

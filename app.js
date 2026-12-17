@@ -20,6 +20,7 @@ const ascii = s => String(s ?? "").replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸�
 const norm = s => ascii(String(s ?? "")).replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/‌/g, "").toLowerCase().trim();
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const REDUCE = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOW = !!((navigator.connection && navigator.connection.saveData) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 2));   // weak phone / data saver: lighter background
 const smooth = () => (REDUCE ? "auto" : "smooth");
 
 const GN = { men: "مردانه", women: "زنانه", unisex: "یونیسکس" };
@@ -780,6 +781,7 @@ function skyFallback() {
   document.documentElement.classList.add("sky-css");
 }
 function startSky() {
+  if (LOW) return skyFallback();
   const cv = $("#sky");
   let gl = null;
   try { gl = cv.getContext("webgl", { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "low-power" }); } catch (_) { gl = null; }
@@ -842,7 +844,7 @@ function startSky() {
 /* ---------- falling snow (2D canvas, 30 fps, paused when hidden) ---------- */
 function startSnow() {
   const cv = $("#snow");
-  if (REDUCE) { cv.remove(); return; }
+  if (REDUCE || LOW) { cv.remove(); return; }
   const ctx = cv.getContext("2d");
   let W = 0, H = 0, F = [], raf = 0, last = 0;
   const mk = init => ({ x: Math.random() * W, y: init ? Math.random() * H : -12, r: 0.8 + Math.random() * 2.2, v: 14 + Math.random() * 26, ph: Math.random() * 6.28, a: 0.45 + Math.random() * 0.5 });

@@ -61,6 +61,7 @@ for p in ps:
             + '<script type="application/ld+json">' + json.dumps(crumbs, ensure_ascii=False).replace("<", "\\u003c") + '</script>')
     pg = pg.replace("<head>", "<head>" + head, 1)
     pg = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@graph".*?</script>\n?', "", pg, flags=re.S)
+    pg = re.sub(r'<script type="application/ld\+json">\{"@context":\s*"https://schema.org",\s*"@type":\s*"FAQPage".*?</script>\n?', "", pg, flags=re.S)
     d = D / "p" / str(pid); d.mkdir(parents=True, exist_ok=True); (d / "index.html").write_text(pg, encoding="utf-8")
     urls.append(url)
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{u}</loc><changefreq>daily</changefreq></url>" for u in urls) + "</urlset>\n"
