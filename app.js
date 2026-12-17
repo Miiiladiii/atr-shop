@@ -900,7 +900,7 @@ async function load() {
   await render(j, mq);
   // static copy first (fast, always reachable); then quietly refresh from the live server so prices/stock are never stale
   if (typeof API === "string" && API) {
-    const sig = s => JSON.stringify([s.round && s.round.open, (s.products || []).map(x => [x.id, x.inStock, x.pricePerMl, x.discount, x.badge])]);
+    const sig = s => JSON.stringify([s.round && s.round.open, s.config && s.config.sizes, (s.products || []).map(x => [x.id, x.inStock, x.pricePerMl, x.discount, x.badge])]);
     apiF("/api/state", { cache: "no-store" }).then(x => x.ok ? x.json() : null).then(n => { if (n && n.products && sig(n) !== sig(j)) render(n, null); }).catch(() => {});
   }
 }
