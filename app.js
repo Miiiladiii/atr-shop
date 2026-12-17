@@ -920,7 +920,7 @@ async function render(j, mq) {
   if (changed) save();
   $("#shopName").textContent = c.shopName;
   $("#footShop").textContent = c.shopName;
-  $("#footContact").textContent = c.contact ? "میلاد شیخ: " + c.contact : "";
+  { const ph = String(c.phone || "").replace(/[^\d+]/g, ""); $("#footContact").innerHTML = c.contact ? "میلاد شیخ: " + (ph ? `<a href="tel:${ph}" dir="ltr">${esc(c.contact)}</a>` : esc(c.contact)) : ""; }
   CFG_C = c;
   applyContact(c);
   HOME_TITLE = "عطر مشدی | خرید عطر اورجینال از ۱۵ میل، ارسال به سراسر ایران";
@@ -1128,6 +1128,7 @@ function wire() {
   // header + mobile nav
   $("#cartBtn").addEventListener("click", () => openCart(true));
   $("#bnCart").addEventListener("click", () => openCart(true));
+  { const bc = $("#bnContact"); if (bc) bc.addEventListener("click", () => openContact()); const f2 = $("#fbOpen2"); if (f2) f2.addEventListener("click", () => $("#fbOpen").click()); }
   $("#bnSearch").addEventListener("click", () => { scrollTo({ top: 0, behavior: smooth() }); setTimeout(() => $("#q").focus(), REDUCE ? 0 : 350); });
   $("#closeCart").addEventListener("click", () => openCart(false));
   $("#overlay").addEventListener("click", () => openCart(false));

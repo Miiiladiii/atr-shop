@@ -1535,3 +1535,11 @@ html body .card.out .bdg-row{display:none}
 .ct-btn.wa{background:#e5f3ec;color:#0b5a44;border-color:#a9d1bf}
 .ct-btn.tel{background:#f6efd9;color:#7a5a10;border-color:#dcc58a}
 .ct-btn:active{transform:scale(.98)}
+/* phones: contact lives in the bottom nav; no floating circles over the content */
+@media (max-width:859px){ .fb-fab,.ct-fab{display:none!important} .seo-list,.faq{padding-bottom:6px} .foot{padding-bottom:0} body.shop main{padding-bottom:0} .seo-list{margin-bottom:96px} }
+.foot a[href^="tel:"]{color:inherit;text-decoration:underline}
+/* detail page header: real padding, readable stock pill (day theme) */
+html[data-theme="day"] .dt-head{padding:16px 18px!important;border-radius:20px!important}
+html[data-theme="day"] .dt-stock.ok{color:#0b5a44!important;background:#e5f3ec!important;border-color:#a9d1bf!important}
+html[data-theme="day"] .dt-stock.no{color:#8a2b2b!important;background:#fbeaea!important;border-color:#e8b9b9!important}
+html[data-theme="day"] .dt-chip{color:#0b5a44!important;background:#f3efe2!important}
