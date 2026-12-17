@@ -889,9 +889,18 @@ async function load() {
   const mq = early ? early.cut : fetch("cut/manifest.json");
   const r = await rq;
   if (!r.ok) throw new Error("state " + r.status);
-  S = await r.json();
+  const j = await r.json();
+  await render(j, mq);
+  // static copy first (fast, always reachable); then quietly refresh from the live server so prices/stock are never stale
+  if (typeof API === "string" && API) {
+    const sig = s => JSON.stringify([s.round && s.round.open, (s.products || []).map(x => [x.id, x.inStock, x.pricePerMl, x.discount, x.badge])]);
+    apiF("/api/state", { cache: "no-store" }).then(x => x.ok ? x.json() : null).then(n => { if (n && n.products && sig(n) !== sig(j)) render(n, null); }).catch(() => {});
+  }
+}
+async function render(j, mq) {
+  S = j;
   { const v = (S.products || []).map(x => Number(x.pricePerMl)).filter(Boolean).sort((a, b) => a - b); MEDIAN_PPM = v.length ? v[Math.floor(v.length / 2)] : 0; }
-  try { CUT = new Set(await (await mq).json()); } catch (_) {}
+  if (mq) { try { CUT = new Set(await (await mq).json()); } catch (_) {} }
   byId = Object.fromEntries(S.products.map(p => [String(p.id), p]));
   const c = S.config;
   // drop cart lines for products that disappeared and keep quantities in range
