@@ -131,8 +131,13 @@ const drift = p => {
 };
 
 /* ---------- real bottle photo (falls back to the SVG bottle on error) ---------- */
-const locImg = u => { const m = /\/products\/w\d+\/([\w.-]+?)\.(?:jpe?g|png|webp)$/i.exec(u); return m ? "img/p/" + m[1] + ".webp" : u; };
-window.imgFail = (el, orig) => { if (orig && !el.dataset.fb) { el.dataset.fb = "1"; el.src = orig; } else if (el.parentNode) el.parentNode.classList.add("bad"); };
+const imgChain = u => {
+  const m = /\/products\/w\d+\/([\w.-]+?)\.(?:jpe?g|png|webp)$/i.exec(u), base = (typeof API === "string" && API) ? API : "";
+  const own = /^https:\/\/(?:atremashadi\.ir|api\.atremashadi\.ir|atr\.atremandegar\.workers\.dev)\//.test(u);
+  return own ? [u] : [...(m ? ["img/p/" + m[1] + ".webp"] : []), base + "/api/img?u=" + encodeURIComponent(u), u];
+};
+const locImg = u => imgChain(u)[0];
+window.imgFail = (el, orig) => { const c = imgChain(orig), i = (+el.dataset.fb || 0) + 1; if (i < c.length) { el.dataset.fb = i; el.src = c[i]; } else if (el.parentNode) el.parentNode.classList.add("bad"); };
 const photoUrl = p => { const s = String(p.image ?? "").trim(); return /^https:\/\//i.test(s) ? esc(locImg(s)) : ""; };
 const hasPhoto = p => !!photoUrl(p);
 function art(p, cls = "") {
